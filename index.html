@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基隆暖新住民關懷協會</title>
+<meta name="claude:search" content="基隆暖新住民關懷協會的官方網站，可切換中文、英文、越南文、印尼文、泰文、日文。介紹協會、暖新住民會館、活動成果、入會方式與新住民資源連結。頁面以海港藍、暖紅與陽光黃配色，開頭是港口與地球上手牽手人物的插畫，會館段落有一支走路認路影片，並有活動成果照片。也是一頁式多語社團網站。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#0f1a2b);--ink:light-dark(#1d2433,#f4f1ea);--soft:light-dark(#5a6275,#b9c0cf);--sea:#1767b0;--sea2:light-dark(#e3f0fb,#16304d);--red:#d8322b;--sun:#ffc83d;--card:light-dark(#ffffff,#172438);--line:light-dark(#ecdfc8,#2a3b55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","Noto Sans Thai","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Huninn,"Noto Sans TC","Noto Sans Thai",sans-serif;font-weight:400;line-height:1.15;margin:0}
+h2{font-size:clamp(28px,4.5vw,44px);margin-bottom:12px}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--soft);max-width:40em;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px}
+.btn:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--sea);color:#fff;padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+nav b{font-family:Huninn,sans-serif;font-weight:400;font-size:19px;white-space:nowrap}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end}
+nav .scroll a{flex:none;padding:10px 12px;text-decoration:none;font-size:15px;border-radius:8px}
+nav .scroll a:hover{background:#ffffff22}
+.lang{display:flex;align-items:center;gap:6px;flex:none;background:#fff;color:#14233a;border-radius:999px;padding:0 4px 0 12px;height:40px}
+.lang svg{flex:none}
+.lang select{appearance:none;border:0;background:transparent;color:inherit;font:700 16px "Noto Sans TC","Noto Sans Thai",sans-serif;height:40px;padding:0 26px 0 2px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#14233a 50%),linear-gradient(135deg,#14233a 50%,transparent 50%);background-position:right 12px center,right 7px center;background-size:5px 5px;background-repeat:no-repeat}
+@media(max-width:760px){nav .wrap{flex-wrap:wrap;gap:0 8px;padding-block:8px}nav b{flex:1}nav .scroll{order:3;flex-basis:100%;justify-content:flex-start;margin-left:-12px;width:calc(100% + 12px)}}
+</style>
+<nav><div class="wrap">
+  <b data-t="brand">暖新住民關懷協會</b>
+  <div class="scroll">
+    <a href="#about" data-t="nAbout">關於我們</a><a href="#activity" data-t="nAct">活動</a><a href="#join" data-t="nJoin">加入我們</a><a href="#help" data-t="nHelp">新住民資源</a><a href="#visit" data-t="nVisit">會館位置</a><a href="#contact" data-t="nContact">聯絡我們</a>
+  </div>
+  <label class="lang">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+    <select id="lang" aria-label="語言 Language">
+      <option value="zh">中文</option>
+      <option value="en">English</option>
+      <option value="vi">Tiếng Việt</option>
+      <option value="id">Bahasa Indonesia</option>
+      <option value="th">ภาษาไทย</option>
+      <option value="ja">日本語</option>
+    </select>
+  </label>
+</div></nav>
+
+<style>
+.hero{background:linear-gradient(180deg,#bfe3fb,#eaf6ff 70%);color:#14233a;padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,4vw,48px);align-items:end}
+.hero .txt{padding-bottom:clamp(32px,5vw,72px)}
+.hero h1{font-size:clamp(34px,5.5vw,56px);color:#14233a}
+.hero .zh{display:block;font-size:18px;color:#2c3a52;margin-top:10px;font-family:"Noto Sans TC",sans-serif;font-weight:700}
+.hero .tag{display:inline-block;background:var(--red);color:#fff;border-radius:6px;padding:4px 12px;font-size:15px;margin-bottom:18px}
+.hero p{font-size:18px;color:#2c3a52;margin:18px 0 26px;max-width:28em}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px}
+.b1{background:var(--red);color:#fff}.b2{background:#fff;color:var(--sea);box-shadow:inset 0 0 0 2px var(--sea)}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .txt{padding-bottom:0}.hero svg{max-width:460px;margin:0 auto}}
+</style>
+<header class="hero band" id="top"><div class="wrap">
+  <div class="txt">
+    <span class="tag" data-t="tag">基隆市第一處新住民據點</span>
+    <h1><span data-t="h1">基隆暖新住民關懷協會</span><span class="zh" id="zhName" hidden>基隆暖新住民關懷協會</span></h1>
+    <p data-t="heroP">熱情歡迎新住民加入基隆大家庭！讓我們手牽手、心連心，一起在這座城市裡找到歸屬感。</p>
+    <div class="row">
+      <a class="btn b1" href="#join" data-t="bJoin">我想加入協會</a>
+      <a class="btn b2" href="https://www.facebook.com/p/%E5%9F%BA%E9%9A%86%E6%9A%96%E6%96%B0%E4%BD%8F%E6%B0%91%E9%97%9C%E6%87%B7%E5%8D%94%E6%9C%83-61578228748234" data-t="bFb">追蹤 Facebook</a>
+    </div>
+  </div>
+  <svg viewBox="0 0 520 440" role="img" aria-label="海港邊的地球，上面站著手牽手的新住民朋友">
+    <circle cx="420" cy="80" r="44" fill="#ffc83d"/>
+    <path d="M0 300 Q90 250 170 285 T340 270 T520 260 V440 H0Z" fill="#8fc6ea"/>
+    <path d="M30 300 h40 v-50 h30 v50 h20 v-80 h36 v80 h24 v-40 h28 v40" fill="#6aa9d6"/>
+    <path d="M0 340 Q130 315 260 338 T520 330 V440 H0Z" fill="#1767b0"/>
+    <path d="M40 365 q20-8 40 0 M150 380 q20-8 40 0 M330 372 q20-8 40 0 M430 390 q20-8 40 0" stroke="#ffffff88" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="260" cy="330" r="150" fill="#2f8fd8"/>
+    <path d="M150 260 q30-40 70-30 q20 30-10 50 q-30 10-20 45 q-30 5-40-65Z M250 215 q50-10 90 20 q10 40-30 40 q-20 30-50 10 q-30-30-10-70Z M300 330 q40-10 60 30 q-10 60-50 70 q-20-50-10-100Z M170 360 q30 0 40 30 q-20 30-50 10Z" fill="#2fa36b"/>
+    <path d="M110 330 a150 150 0 0 1 300 0" fill="none" stroke="#ffffff55" stroke-width="6"/>
+    <g id="ppl" stroke-linecap="round" stroke-linejoin="round"></g>
+    <path d="M250 150 c-10-14-30-4-22 10 l22 20 22-20 c8-14-12-24-22-10Z" fill="#d8322b"/>
+  </svg>
+</div></header>
+
+<section class="band" id="about"><div class="wrap">
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.steps i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;background:var(--sea)}
+.steps li:last-child i{background:var(--red)}
+.who{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.who div{background:var(--sea2);border-radius:12px;padding:10px 16px}
+.who small{display:block;color:var(--soft);font-size:14px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+</style>
+<div class="about">
+  <div>
+    <h2 data-t="aH">一步一腳印，打造共融城市</h2>
+    <p class="lead" data-t="aLead">暖新住民會館位在基隆市暖暖區過港路，是基隆市第一處新住民據點。從「選址建議」到「實體落成」，我們一步一腳印，打造屬於多元族群的共融城市。</p>
+    <p data-t="aP">我們陪伴新住民和家人連結、互相關懷，透過課程、手作、市集與交流活動，讓剛來到基隆的朋友也能找到朋友、找到資源、找到家的感覺。</p>
+    <div class="who">
+      <div><small data-t="chair">理事長</small>連恩典</div>
+      <div><small data-t="sec">總幹事</small>李婉盈</div>
+    </div>
+  </div>
+  <ol class="steps">
+    <li><i>1</i><div><b data-t="s1t">選址建議</b><br><span data-t="s1d">為新住民爭取一個屬於自己的據點</span></div></li>
+    <li><i>2</i><div><b data-t="s2t">實體落成</b><br><span data-t="s2d">暖新住民會館在過港路正式啟用</span></div></li>
+    <li><i>3</i><div><b data-t="s3t">持續陪伴</b><br><span data-t="s3d">課程、活動與關懷，一起在基隆生活</span></div></li>
+  </ol>
+</div>
+</div></section>
+
+<section class="band" id="activity"><div class="wrap">
+<style>
+.rs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.rs article{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.rs img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--sea2)}
+.rs .tx{padding:16px 18px 20px}
+.rs h3{font-size:21px;margin:0 0 6px;color:var(--red)}
+.rs p{margin:0;font-size:16px;color:var(--soft)}
+.rs img[src="bag.jpg"]{object-fit:contain;background:#fff}
+.rs article.np{background:var(--sea2);border:0;order:1}
+.yr{display:inline-block;background:var(--red);color:#fff;border-radius:6px;padding:3px 12px;font-size:15px;margin-bottom:12px}
+</style>
+  <span class="yr" data-t="y1">115年</span>
+  <h2 data-t="rH">新住民家庭服務成果</h2>
+  <p class="lead" data-t="rLead">陪伴新住民和家人，從親子共讀、家庭團體到走進社區的多元文化宣導，也和各單位一起把服務網絡串起來。</p>
+  <figure class="show" id="show115"><div class="sl"></div><figcaption></figcaption><button class="pv" aria-label="上一張">‹</button><button class="nx" aria-label="下一張">›</button><div class="dots"></div></figure>
+  <div class="rs" id="rs"></div>
+</div></section>
+
+<section class="band" id="y114" style="background:var(--sea);color:#fff"><div class="wrap">
+<style>
+#y114 .lead{color:#d9ebfa}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:28px}
+.acts div{background:#ffffff14;border:1px solid #ffffff33;border-radius:16px;padding:18px}
+.acts b{display:block;font-size:18px;margin:8px 0 4px}
+.acts span{display:inline-block;background:var(--sun);color:#14233a;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700}
+.show{position:relative;aspect-ratio:3/2;max-height:620px;width:100%;border-radius:18px;overflow:hidden;background:#0f2f52;margin:0 0 28px}
+.show .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.show .sl img.on{opacity:1}
+.show .sl img[src="train-poster.jpg"]{object-fit:contain}
+.show figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;background:linear-gradient(transparent,#000a);color:#fff;font-size:17px}
+.show button{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#fffd;color:#14233a;font-size:22px;cursor:pointer}
+.show .pv{left:12px}.show .nx{right:12px}
+.dots{position:absolute;top:12px;right:14px;display:flex;gap:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#fff8}.dots i.on{background:var(--sun)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.qs blockquote{margin:0;background:#fff;color:#1d2433;border-radius:16px;padding:20px}
+.qs p{margin:0 0 10px}
+.qs cite{font-style:normal;font-weight:700;color:var(--sea);font-size:15px}
+#y114 .yr{background:var(--sun);color:#14233a}
+</style>
+  <span class="yr" data-t="y0">114年</span>
+  <h2 data-t="actH">社區營造：香遇新世界</h2>
+  <p class="lead" data-t="actLead">協會把過港一塊荒廢空地整理成香草園，用香草串起不同文化。新住民從被照顧的人，變成帶大家認識家鄉文化的引路人。</p>
+  <div class="acts" id="acts"></div>
+  <figure class="show" id="gal"><div class="sl"></div><figcaption></figcaption><button class="pv" aria-label="上一張">‹</button><button class="nx" aria-label="下一張">›</button><div class="dots"></div></figure>
+  <div class="qs" id="qs"></div>
+</div></section>
+
+<section class="band" id="honor"><div class="wrap">
+<style>
+.hon{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hon img{width:100%;border-radius:18px;display:block;box-shadow:0 12px 30px #0002}
+.hon .yr{background:var(--sun);color:#14233a}
+.hon h3{font-size:clamp(24px,3.4vw,34px);margin:6px 0 14px}
+.hon p{margin:0 0 12px;max-width:34em}
+.hon small{color:var(--soft);font-size:15px}
+@media(max-width:760px){.hon{grid-template-columns:1fr}.hon img{max-width:420px;margin:0 auto}}
+</style>
+  <h2 data-t="honH">榮譽與肯定</h2>
+  <div class="hon">
+    <img src="award.jpg" alt="基隆市政府感謝狀" loading="lazy">
+    <div>
+      <span class="yr" data-t="honY">115年8月</span>
+      <h3 data-t="honT">基隆市政府感謝狀</h3>
+      <p data-t="honD">協會參與「114年度基隆市社區規劃師（建築師）駐地輔導計畫」，積極投入社區自主提案計畫「暖新食光花園」，計畫圓滿完成、成果豐碩，獲基隆市政府頒發感謝狀。</p>
+      <small data-t="honS">基隆市長 謝國樑 頒發</small>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="join"><div class="wrap">
+<style>
+.joins{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.joins a{display:block;text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px;transition:border-color .15s,transform .15s}
+.joins a:hover{border-color:var(--red);transform:translateY(-2px)}
+.joins b{font-size:20px;display:block;margin-bottom:4px;color:var(--red)}
+.joins small{color:var(--soft);font-size:15px}
+</style>
+  <h2 data-t="jH">歡迎加入我們</h2>
+  <p class="lead" data-t="jLead">不論你是新住民、新住民家人，或是想一起關懷的在地朋友，都歡迎加入暖新大家庭。</p>
+  <div class="joins" id="joins"></div>
+</div></section>
+
+<section class="band" id="help" style="background:var(--sea2)"><div class="wrap">
+<style>
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.res>*{background:var(--card);border-radius:16px;padding:20px;text-decoration:none;display:block}
+.res b{display:block;font-size:18px}
+.res em{font-style:normal;font-family:Huninn,sans-serif;font-size:36px;color:var(--red);display:block;line-height:1.2}
+.res small{color:var(--soft);font-size:15px}
+</style>
+  <h2 data-t="hH">新住民生活資源</h2>
+  <p class="lead" data-t="hLead">生活、學習、工作的政府資訊，和需要幫忙時可以打的電話。</p>
+  <div class="res" id="res"></div>
+</div></section>
+
+<section class="band" id="visit"><div class="wrap">
+<style>
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.addr{font-family:Huninn,sans-serif;font-size:clamp(26px,4vw,36px);line-height:1.25;margin:6px 0 10px}
+.place{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.place+.place{margin-top:14px}
+.place small{color:var(--soft);font-size:15px}
+#visit video{display:block;width:100%;aspect-ratio:16/9;background:#14233a;border-radius:18px;margin-bottom:20px}
+@media(max-width:760px){.visit{grid-template-columns:1fr}}
+</style>
+  <div class="visit">
+    <div>
+      <h2 data-t="vH">來會館找我們</h2>
+      <p class="lead" data-t="vLead">協會的活動主要在暖新住民會館舉辦。會館就在過港郵局斜對面的巷子裡，看到路口的大聖誕樹就快到囉！先看影片認路，歡迎來坐坐、聊聊天。</p>
+      <video controls playsinline preload="metadata" poster="way.jpg" src="way.mp4" aria-label="從過港路口走到暖新住民會館的路線影片"></video>
+      <a class="btn b1" href="https://www.google.com/maps/search/?api=1&query=%E5%9F%BA%E9%9A%86%E5%B8%82%E6%9A%96%E6%9A%96%E5%8D%80%E9%81%8E%E6%B8%AF%E8%B7%AF159%E8%99%9F" data-t="map">用 Google 地圖導航</a>
+    </div>
+    <div>
+      <div class="place">
+        <small data-t="p1">活動地點・暖新住民會館</small>
+        <div class="addr">基隆市暖暖區過港里<br>過港路159號</div>
+        <small data-t="p1n">過港郵局斜對面巷子</small>
+      </div>
+      <div class="place">
+        <small data-t="p2">協會會址・平常活動請到上方的會館</small>
+        <div class="addr" style="font-size:22px">基隆市暖暖區碇內街24號</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band" id="contact" style="background:#14233a;color:#f4f1ea">
+<style>
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:20px 0 30px}
+.ct small{display:block;color:#aab6c9;font-size:14px}
+.ct div{font-size:20px;overflow-wrap:anywhere}
+footer p{color:#aab6c9;font-size:14px;margin:0}
+</style>
+<div class="wrap">
+  <h2 data-t="cH">聯絡我們</h2>
+  <div class="ct">
+    <div><small>Email</small><a href="mailto:keelungnuannuannew@gmail.com">keelungnuannuannew@gmail.com</a></div>
+    <div><small data-t="cFb">Facebook 粉絲專頁</small><a href="https://www.facebook.com/p/%E5%9F%BA%E9%9A%86%E6%9A%96%E6%96%B0%E4%BD%8F%E6%B0%91%E9%97%9C%E6%87%B7%E5%8D%94%E6%9C%83-61578228748234">基隆暖新住民關懷協會</a></div>
+    <div><small data-t="cLinks">所有連結</small><a href="https://linktr.ee/nuannuannew">linktr.ee/nuannuannew</a></div>
+  </div>
+  <p data-t="copy">© 基隆暖新住民關懷協會・基隆有愛，手牽手心連心</p>
+</div>
+</footer>
+
+<script>
+{
+const FB='https://www.facebook.com/p/%E5%9F%BA%E9%9A%86%E6%9A%96%E6%96%B0%E4%BD%8F%E6%B0%91%E9%97%9C%E6%87%B7%E5%8D%94%E6%9C%83-61578228748234';
+const URLS={info:'https://drive.google.com/file/d/1JyQ5JOfAOn8cvNA3q81YFOaU3BI9UkjF/view?usp=drive_link',join:'https://drive.google.com/drive/folders/1_HVfKA8S1wfxdsJnxFxexJLUdmfWmDAu?usp=sharing',form:'https://drive.google.com/file/d/1EI-RT0J8sIKTSkq38ztC5R0KYLJT9ETa/view?usp=drive_link',ifi:'https://ifi.immigration.gov.tw/wSite/mp?mp=1',line:'https://line.me/R/ti/p/9ZFhT3PopW'};
+
+// 每種語言一組文字。改字只要改這裡。
+const T={
+zh:{lang:'zh-Hant',brand:'暖新住民關懷協會',nAbout:'關於我們',nAct:'活動',nJoin:'加入我們',nHelp:'新住民資源',nVisit:'會館位置',nContact:'聯絡我們',
+tag:'基隆市第一處新住民據點',h1:'基隆暖新住民關懷協會',heroP:'熱情歡迎新住民加入基隆大家庭！讓我們手牽手、心連心，一起在這座城市裡找到歸屬感。',bJoin:'我想加入協會',bFb:'追蹤 Facebook',
+aH:'一步一腳印，打造共融城市',aLead:'暖新住民會館位在基隆市暖暖區過港路，是基隆市第一處新住民據點。從「選址建議」到「實體落成」，我們一步一腳印，打造屬於多元族群的共融城市。',aP:'我們陪伴新住民和家人連結、互相關懷，透過課程、手作、市集與交流活動，讓剛來到基隆的朋友也能找到朋友、找到資源、找到家的感覺。',chair:'理事長',sec:'總幹事',
+s1t:'選址建議',s1d:'為新住民爭取一個屬於自己的據點',s2t:'實體落成',s2d:'暖新住民會館在過港路正式啟用',s3t:'持續陪伴',s3d:'課程、活動與關懷，一起在基隆生活',
+actH:'114年度活動：香遇新世界',actLead:'以香草和異國料理為主題，讓新住民和在地居民在香氣裡相遇。',
+acts:[['工作坊','香草花園空間設計','一起規劃社區裡的香草角落'],['工作坊','香草與異國料理','用香草做出家鄉味'],['專業課程','在地香草專業課','認識基隆在地的香草植物'],['市集','香遇市集・小宇宙派對','擺攤、交流、一起熱鬧'],['工作坊','永續教育','學習愛護環境的生活方式']],
+jH:'歡迎加入我們',jLead:'不論你是新住民、新住民家人，或是想一起關懷的在地朋友，都歡迎加入暖新大家庭。',
+joins:[['協會簡介','下載協會資訊，認識我們在做什麼'],['我想加入','入會資料與申請文件'],['紙本報名表','下載報名表，印出來填寫']],
+hH:'新住民生活資源',hLead:'生活、學習、工作的政府資訊，和需要幫忙時可以打的電話。',
+res:[['培力網','新住民培力發展資訊網，7種語言的政府資源'],['培力網 LINE','加入 @ifitw，收到最新政策資訊'],['外來人士在台生活多國語言諮詢專線'],['保護專線，遇到家庭暴力或性侵害時撥打']],free:'免付費專線',
+vH:'來會館找我們',vLead:'協會的活動主要在暖新住民會館舉辦。會館就在過港郵局斜對面的巷子裡，看到路口的大聖誕樹就快到囉！先看影片認路，歡迎來坐坐、聊聊天。',map:'用 Google 地圖導航',p1:'活動地點・暖新住民會館',p1n:'過港郵局斜對面巷子',p2:'協會會址・平常活動請到上方的會館',
+cH:'聯絡我們',cFb:'Facebook 粉絲專頁',cLinks:'所有連結',copy:'© 基隆暖新住民關懷協會・基隆有愛，手牽手心連心'},
+
+en:{honH:'Recognition',honY:'August 2026',honT:'Certificate of Appreciation, Keelung City Government',honD:'For our active part in Keelung City’s 2025 Community Planner (Architect) On-site Guidance Program and the community-led project “Nuanxin Food & Light Garden”, which was completed with fruitful results.',honS:'Presented by Keelung Mayor Hsieh Kuo-liang',lang:'en',brand:'Nuanxin New Residents',nAbout:'About',nAct:'Activities',nJoin:'Join us',nHelp:'Resources',nVisit:'Find us',nContact:'Contact',
+tag:'Keelung’s first community hub for new residents',h1:'Keelung Nuanxin New Residents Care Association',heroP:'A warm welcome to new residents joining the Keelung family! Hand in hand and heart to heart, let’s find a place to belong in this city together.',bJoin:'Join the association',bFb:'Follow us on Facebook',
+aH:'Step by step, building a city for everyone',aLead:'The Nuanxin New Residents Center on Guogang Road in Nuannuan District is Keelung’s first hub for new residents. From suggesting the site to opening the doors, we have worked step by step toward a city where many cultures live together.',aP:'We help new residents and their families connect and care for each other. Through classes, crafts, markets and get-togethers, newcomers to Keelung can find friends, find help, and feel at home.',chair:'Chairperson',sec:'General Secretary',
+s1t:'Choosing a site',s1d:'Asking for a place of our own for new residents',s2t:'Opening the center',s2d:'The Nuanxin New Residents Center opened on Guogang Road',s3t:'Always by your side',s3d:'Classes, activities and care for life in Keelung',
+actH:'2025 activities: Scents of a New World',actLead:'Herbs and dishes from around the world bring new residents and local neighbors together.',
+acts:[['Workshop','Herb garden design','Planning a herb corner for the neighborhood'],['Workshop','Herbs and world cuisine','Cooking a taste of home with herbs'],['Course','Local herb class','Getting to know Keelung’s own herbs'],['Market','Scent Market & Little Universe Party','Stalls, chats and good fun together'],['Workshop','Sustainability','Living in ways that care for the planet']],
+jH:'Come join us',jLead:'New residents, their families, and local friends who want to help are all welcome in the Nuanxin family.',
+joins:[['About the association','Download our introduction'],['I want to join','Membership information and forms'],['Paper application form','Download, print and fill in']],
+hH:'Resources for new residents',hLead:'Government information on daily life, study and work, and numbers to call when you need help.',
+res:[['IFI Network','Official site for new residents, in 7 languages'],['IFI Network LINE','Add @ifitw for the latest updates'],['Multilingual helpline for foreigners living in Taiwan'],['Protection hotline for domestic violence or sexual assault']],free:'Free hotline',
+vH:'Visit the center',vLead:'Most of our activities take place at the Nuanxin New Residents Center, down the lane across from Guogang Post Office. When you see the big Christmas tree at the corner, you’re almost there! Watch the video to find your way. Drop by any time.',map:'Directions in Google Maps',p1:'Activity venue · Nuanxin New Residents Center',p1n:'In the lane across from Guogang Post Office',p2:'Registered office · please come to the center above for activities',
+cH:'Contact us',cFb:'Facebook page',cLinks:'All our links',copy:'© Keelung Nuanxin New Residents Care Association'},
+
+vi:{honH:'Vinh danh',honY:'Tháng 8/2026',honT:'Bằng khen của Chính quyền thành phố Cơ Long',honD:'Hội đã tích cực tham gia Chương trình hướng dẫn tại chỗ của kiến trúc sư quy hoạch cộng đồng Cơ Long năm 2025 và dự án cộng đồng tự đề xuất “Vườn Noãn Tân Thực Quang”, hoàn thành tốt đẹp với nhiều thành quả.',honS:'Do Thị trưởng Cơ Long Tạ Quốc Lương trao tặng',lang:'vi',brand:'Hội Tân Di Dân Noãn Tân',nAbout:'Giới thiệu',nAct:'Hoạt động',nJoin:'Tham gia',nHelp:'Thông tin hữu ích',nVisit:'Địa điểm',nContact:'Liên hệ',
+tag:'Điểm sinh hoạt tân di dân đầu tiên tại Cơ Long',h1:'Hội Quan tâm Tân Di Dân Noãn Tân Cơ Long',heroP:'Nhiệt liệt chào đón các bạn tân di dân gia nhập đại gia đình Cơ Long! Hãy cùng nắm tay, đồng lòng, cùng nhau tìm thấy cảm giác thuộc về nơi thành phố này.',bJoin:'Tôi muốn tham gia',bFb:'Theo dõi Facebook',
+aH:'Từng bước một, xây dựng thành phố hòa hợp',aLead:'Hội quán Tân Di Dân Noãn Tân nằm trên đường Quá Cảng, quận Noãn Noãn, là điểm sinh hoạt tân di dân đầu tiên tại Cơ Long. Từ đề xuất địa điểm đến khi chính thức khánh thành, chúng tôi đã đi từng bước để xây dựng một thành phố hòa hợp đa văn hóa.',aP:'Chúng tôi đồng hành cùng tân di dân và gia đình, kết nối và quan tâm lẫn nhau qua các lớp học, làm đồ thủ công, hội chợ và hoạt động giao lưu, để những người bạn mới đến Cơ Long cũng tìm được bạn bè, sự hỗ trợ và cảm giác như ở nhà.',chair:'Chủ tịch hội',sec:'Tổng thư ký',
+s1t:'Đề xuất địa điểm',s1d:'Tìm một nơi sinh hoạt riêng cho tân di dân',s2t:'Khánh thành hội quán',s2d:'Hội quán chính thức hoạt động trên đường Quá Cảng',s3t:'Luôn đồng hành',s3d:'Lớp học, hoạt động và sự quan tâm cho cuộc sống ở Cơ Long',
+actH:'Hoạt động năm 2025: Hương thơm thế giới mới',actLead:'Lấy chủ đề thảo mộc và ẩm thực các nước, giúp tân di dân và cư dân địa phương gặp gỡ nhau.',
+acts:[['Workshop','Thiết kế vườn thảo mộc','Cùng quy hoạch góc thảo mộc trong cộng đồng'],['Workshop','Thảo mộc và ẩm thực các nước','Nấu hương vị quê nhà với thảo mộc'],['Khóa học','Lớp thảo mộc địa phương','Tìm hiểu các loại thảo mộc của Cơ Long'],['Hội chợ','Hội chợ hương thơm & tiệc Tiểu Vũ Trụ','Bày sạp, giao lưu, cùng vui'],['Workshop','Giáo dục bền vững','Học cách sống thân thiện với môi trường']],
+jH:'Chào mừng bạn tham gia',jLead:'Dù bạn là tân di dân, người thân của tân di dân, hay bạn bè địa phương muốn cùng chung tay, đều được chào đón vào đại gia đình Noãn Tân.',
+joins:[['Giới thiệu hội','Tải thông tin về hội'],['Tôi muốn tham gia','Tài liệu và đơn gia nhập hội'],['Đơn đăng ký bản giấy','Tải về, in ra và điền']],
+hH:'Thông tin cho tân di dân',hLead:'Thông tin chính phủ về cuộc sống, học tập, việc làm và các số điện thoại khi cần giúp đỡ.',
+res:[['Mạng IFI','Trang thông tin cho tân di dân, có 7 ngôn ngữ'],['LINE của mạng IFI','Kết bạn @ifitw để nhận tin mới nhất'],['Đường dây tư vấn đa ngôn ngữ cho người nước ngoài sống tại Đài Loan'],['Đường dây bảo vệ khi gặp bạo lực gia đình hoặc xâm hại tình dục']],free:'Gọi miễn phí',
+vH:'Đến hội quán tìm chúng tôi',vLead:'Các hoạt động của hội chủ yếu tổ chức tại Hội quán Tân Di Dân Noãn Tân, trong con hẻm đối diện chéo bưu điện Quá Cảng. Thấy cây thông Noel lớn ở đầu đường là sắp tới rồi! Xem video để biết đường, mời bạn ghé chơi.',map:'Chỉ đường bằng Google Maps',p1:'Nơi tổ chức hoạt động · Hội quán Tân Di Dân Noãn Tân',p1n:'Hẻm đối diện chéo bưu điện Quá Cảng',p2:'Địa chỉ đăng ký của hội · hoạt động xin đến hội quán ở trên',
+cH:'Liên hệ',cFb:'Trang Facebook',cLinks:'Tất cả liên kết',copy:'© Hội Quan tâm Tân Di Dân Noãn Tân Cơ Long'},
+
+id:{honH:'Penghargaan',honY:'Agustus 2026',honT:'Piagam Penghargaan Pemerintah Kota Keelung',honD:'Asosiasi aktif mengikuti Program Pendampingan Perencana Komunitas (Arsitek) Kota Keelung 2025 dan proyek usulan komunitas “Taman Nuanxin Shiguang”, yang selesai dengan hasil yang baik.',honS:'Diberikan oleh Wali Kota Keelung Hsieh Kuo-liang',lang:'id',brand:'Asosiasi Penduduk Baru Nuanxin',nAbout:'Tentang kami',nAct:'Kegiatan',nJoin:'Bergabung',nHelp:'Info penting',nVisit:'Lokasi',nContact:'Kontak',
+tag:'Pusat penduduk baru pertama di Keelung',h1:'Asosiasi Kepedulian Penduduk Baru Nuanxin Keelung',heroP:'Selamat datang penduduk baru di keluarga besar Keelung! Mari bergandengan tangan dan sehati, bersama-sama menemukan rasa memiliki di kota ini.',bJoin:'Saya mau bergabung',bFb:'Ikuti Facebook kami',
+aH:'Selangkah demi selangkah, membangun kota untuk semua',aLead:'Balai Penduduk Baru Nuanxin di Jalan Guogang, Distrik Nuannuan, adalah pusat penduduk baru pertama di Keelung. Dari usulan lokasi sampai peresmian, kami melangkah bersama untuk membangun kota yang ramah bagi semua budaya.',aP:'Kami mendampingi penduduk baru dan keluarganya untuk saling terhubung dan peduli. Lewat kelas, kerajinan tangan, bazar dan kegiatan bersama, teman-teman yang baru tiba di Keelung bisa menemukan teman, bantuan, dan rasa seperti di rumah.',chair:'Ketua',sec:'Sekretaris Jenderal',
+s1t:'Usulan lokasi',s1d:'Memperjuangkan tempat sendiri bagi penduduk baru',s2t:'Peresmian balai',s2d:'Balai Penduduk Baru Nuanxin resmi dibuka di Jalan Guogang',s3t:'Selalu mendampingi',s3d:'Kelas, kegiatan dan kepedulian untuk hidup di Keelung',
+actH:'Kegiatan 2025: Aroma Dunia Baru',actLead:'Dengan tema rempah dan masakan dari berbagai negara, penduduk baru dan warga lokal bertemu dalam keharuman.',
+acts:[['Workshop','Desain taman rempah','Merancang sudut rempah di lingkungan kita'],['Workshop','Rempah dan masakan dunia','Memasak rasa kampung halaman dengan rempah'],['Kursus','Kelas rempah lokal','Mengenal tanaman rempah khas Keelung'],['Bazar','Bazar Aroma & Pesta Alam Kecil','Buka lapak, berbagi cerita, seru bersama'],['Workshop','Pendidikan keberlanjutan','Belajar hidup yang ramah lingkungan']],
+jH:'Ayo bergabung',jLead:'Penduduk baru, keluarganya, maupun warga lokal yang ingin ikut peduli, semua diterima di keluarga besar Nuanxin.',
+joins:[['Profil asosiasi','Unduh informasi tentang kami'],['Saya mau bergabung','Info keanggotaan dan formulir'],['Formulir kertas','Unduh, cetak, lalu isi']],
+hH:'Info untuk penduduk baru',hLead:'Informasi pemerintah tentang kehidupan, belajar, dan bekerja, serta nomor telepon saat butuh bantuan.',
+res:[['Jaringan IFI','Situs resmi penduduk baru dalam 7 bahasa'],['LINE Jaringan IFI','Tambahkan @ifitw untuk info terbaru'],['Layanan konsultasi multibahasa untuk warga asing di Taiwan'],['Hotline perlindungan untuk kekerasan dalam rumah tangga atau kekerasan seksual']],free:'Telepon gratis',
+vH:'Kunjungi balai kami',vLead:'Kegiatan kami biasanya diadakan di Balai Penduduk Baru Nuanxin, di gang seberang serong Kantor Pos Guogang. Kalau sudah lihat pohon Natal besar di persimpangan, berarti sudah dekat! Tonton videonya untuk petunjuk jalan. Silakan mampir.',map:'Petunjuk arah di Google Maps',p1:'Tempat kegiatan · Balai Penduduk Baru Nuanxin',p1n:'Gang seberang serong Kantor Pos Guogang',p2:'Alamat terdaftar · untuk kegiatan silakan ke balai di atas',
+cH:'Hubungi kami',cFb:'Halaman Facebook',cLinks:'Semua tautan',copy:'© Asosiasi Kepedulian Penduduk Baru Nuanxin Keelung'},
+
+th:{honH:'เกียรติและการยอมรับ',honY:'สิงหาคม 2026',honT:'ประกาศนียบัตรขอบคุณจากรัฐบาลเมืองจีหลง',honD:'สมาคมร่วมโครงการนักวางแผนชุมชน (สถาปนิก) ลงพื้นที่ของเมืองจีหลงปี 2025 และโครงการที่ชุมชนเสนอเอง “สวนหนวนซินสือกวง” จนสำเร็จลุล่วงด้วยผลงานที่ดี',honS:'มอบโดยนายกเทศมนตรีจีหลง เซี่ย กั๋วเหลียง',lang:'th',brand:'สมาคมผู้อพยพใหม่หนวนซิน',nAbout:'เกี่ยวกับเรา',nAct:'กิจกรรม',nJoin:'ร่วมกับเรา',nHelp:'ข้อมูลที่เป็นประโยชน์',nVisit:'สถานที่',nContact:'ติดต่อ',
+tag:'ศูนย์ผู้อพยพใหม่แห่งแรกของจีหลง',h1:'สมาคมดูแลผู้อพยพใหม่หนวนซิน จีหลง',heroP:'ยินดีต้อนรับผู้อพยพใหม่สู่ครอบครัวใหญ่จีหลง! จับมือกัน ใจเดียวกัน มาร่วมกันค้นหาความรู้สึกเป็นส่วนหนึ่งของเมืองนี้',bJoin:'ฉันอยากเข้าร่วม',bFb:'ติดตามเฟซบุ๊ก',
+aH:'ก้าวทีละก้าว สร้างเมืองที่อยู่ร่วมกัน',aLead:'ศูนย์ผู้อพยพใหม่หนวนซิน ตั้งอยู่บนถนนกั้วกั่ง เขตหนวนหนวน เป็นศูนย์ผู้อพยพใหม่แห่งแรกของจีหลง ตั้งแต่เสนอสถานที่จนถึงเปิดอย่างเป็นทางการ เราก้าวไปทีละก้าวเพื่อสร้างเมืองที่ทุกวัฒนธรรมอยู่ร่วมกันได้',aP:'เราอยู่เคียงข้างผู้อพยพใหม่และครอบครัว ช่วยให้เชื่อมโยงและดูแลกัน ผ่านคลาสเรียน งานฝีมือ ตลาดนัด และกิจกรรมแลกเปลี่ยน ให้เพื่อนที่เพิ่งมาจีหลงได้พบเพื่อน พบความช่วยเหลือ และรู้สึกเหมือนอยู่บ้าน',chair:'นายกสมาคม',sec:'เลขาธิการ',
+s1t:'เสนอสถานที่',s1d:'ผลักดันให้มีพื้นที่ของผู้อพยพใหม่เอง',s2t:'เปิดศูนย์',s2d:'ศูนย์ผู้อพยพใหม่หนวนซินเปิดบนถนนกั้วกั่ง',s3t:'อยู่เคียงข้างเสมอ',s3d:'คลาสเรียน กิจกรรม และการดูแลเพื่อชีวิตในจีหลง',
+actH:'กิจกรรมปี 2025: กลิ่นหอมแห่งโลกใหม่',actLead:'ใช้สมุนไพรและอาหารนานาชาติเป็นธีม ให้ผู้อพยพใหม่และชาวบ้านได้พบกันผ่านกลิ่นหอม',
+acts:[['เวิร์กช็อป','ออกแบบสวนสมุนไพร','วางแผนมุมสมุนไพรในชุมชน'],['เวิร์กช็อป','สมุนไพรและอาหารนานาชาติ','ทำรสชาติบ้านเกิดด้วยสมุนไพร'],['คอร์สเรียน','คลาสสมุนไพรท้องถิ่น','รู้จักสมุนไพรของจีหลง'],['ตลาดนัด','ตลาดกลิ่นหอมและปาร์ตี้จักรวาลน้อย','ออกร้าน พูดคุย สนุกด้วยกัน'],['เวิร์กช็อป','การศึกษาเพื่อความยั่งยืน','เรียนรู้การใช้ชีวิตที่รักษ์โลก']],
+jH:'ยินดีต้อนรับสู่ครอบครัวเรา',jLead:'ไม่ว่าคุณจะเป็นผู้อพยพใหม่ ครอบครัวของผู้อพยพใหม่ หรือเพื่อนชาวท้องถิ่นที่อยากช่วยเหลือ ยินดีต้อนรับสู่ครอบครัวหนวนซิน',
+joins:[['ข้อมูลสมาคม','ดาวน์โหลดข้อมูลเกี่ยวกับเรา'],['ฉันอยากเข้าร่วม','ข้อมูลและเอกสารสมัครสมาชิก'],['ใบสมัครแบบกระดาษ','ดาวน์โหลด พิมพ์ แล้วกรอก']],
+hH:'ข้อมูลสำหรับผู้อพยพใหม่',hLead:'ข้อมูลจากรัฐบาลเรื่องการใช้ชีวิต การเรียน การทำงาน และเบอร์โทรเมื่อต้องการความช่วยเหลือ',
+res:[['เครือข่าย IFI','เว็บไซต์สำหรับผู้อพยพใหม่ มี 7 ภาษา'],['LINE เครือข่าย IFI','เพิ่มเพื่อน @ifitw เพื่อรับข่าวล่าสุด'],['สายด่วนให้คำปรึกษาหลายภาษาสำหรับชาวต่างชาติในไต้หวัน'],['สายด่วนคุ้มครอง เมื่อเจอความรุนแรงในครอบครัวหรือการล่วงละเมิดทางเพศ']],free:'โทรฟรี',
+vH:'มาหาเราที่ศูนย์',vLead:'กิจกรรมของสมาคมส่วนใหญ่จัดที่ศูนย์ผู้อพยพใหม่หนวนซิน อยู่ในซอยฝั่งตรงข้ามเยื้องไปรษณีย์กั้วกั่ง เห็นต้นคริสต์มาสใหญ่ที่หัวมุมก็ใกล้ถึงแล้ว! ดูวิดีโอเพื่อดูทาง แวะมานั่งคุยกันได้เลย',map:'นำทางด้วย Google Maps',p1:'สถานที่จัดกิจกรรม · ศูนย์ผู้อพยพใหม่หนวนซิน',p1n:'ซอยตรงข้ามเยื้องไปรษณีย์กั้วกั่ง',p2:'ที่อยู่จดทะเบียน · กิจกรรมโปรดไปที่ศูนย์ด้านบน',
+cH:'ติดต่อเรา',cFb:'เพจเฟซบุ๊ก',cLinks:'ลิงก์ทั้งหมด',copy:'© สมาคมดูแลผู้อพยพใหม่หนวนซิน จีหลง'},
+
+ja:{honH:'表彰',honY:'2026年8月',honT:'基隆市政府 感謝状',honD:'「2025年度 基隆市コミュニティプランナー（建築士）現地支援計画」に参加し、住民提案プロジェクト「暖新食光花園」に積極的に取り組み、大きな成果を上げたことで感謝状を受けました。',honS:'基隆市長 謝国樑より授与',lang:'ja',brand:'暖新新住民ケア協会',nAbout:'協会について',nAct:'活動',nJoin:'入会',nHelp:'生活情報',nVisit:'アクセス',nContact:'お問い合わせ',
+tag:'基隆市で初めての新住民拠点',h1:'基隆暖新新住民ケア協会',heroP:'基隆の大家族へようこそ！手を取り合い、心をつないで、この街で一緒に「居場所」を見つけましょう。',bJoin:'入会したい',bFb:'Facebookをフォロー',
+aH:'一歩ずつ、共に生きる街づくり',aLead:'暖新新住民会館は暖暖区過港路にある、基隆市で初めての新住民の拠点です。場所の提案から開館まで、一歩ずつ多文化が共に暮らせる街づくりを進めてきました。',aP:'新住民とその家族がつながり、支え合えるよう寄り添います。講座や手作り体験、マーケット、交流イベントを通して、基隆に来たばかりの方も友達やサポート、そして「わが家」と思える場所を見つけられます。',chair:'理事長',sec:'事務局長',
+s1t:'場所の提案',s1d:'新住民のための拠点づくりを提案',s2t:'会館オープン',s2d:'過港路に暖新新住民会館が開館',s3t:'寄り添い続ける',s3d:'講座・活動・見守りで基隆の暮らしを応援',
+actH:'2025年の活動：香りでつながる新世界',actLead:'ハーブと各国料理をテーマに、新住民と地域の人々が香りの中で出会います。',
+acts:[['ワークショップ','ハーブガーデンのデザイン','地域のハーブコーナーを一緒に計画'],['ワークショップ','ハーブと各国料理','ハーブでふるさとの味を作る'],['講座','地元ハーブ講座','基隆のハーブを知る'],['マーケット','香りのマーケット＆小宇宙パーティー','出店や交流で一緒に楽しむ'],['ワークショップ','サステナビリティ教育','環境にやさしい暮らしを学ぶ']],
+jH:'仲間になりませんか',jLead:'新住民の方もそのご家族も、一緒に支えたい地元の方も、暖新ファミリーへ大歓迎です。',
+joins:[['協会紹介','協会の資料をダウンロード'],['入会したい','入会案内と申込書類'],['紙の申込書','ダウンロードして印刷・記入']],
+hH:'新住民のための生活情報',hLead:'暮らし・学び・仕事に関する政府の情報と、困ったときの電話番号です。',
+res:[['IFIネットワーク','新住民向け公式サイト（7言語）'],['IFIネットワーク LINE','@ifitwを友だち追加して最新情報を受け取る'],['在台外国人向け多言語相談ダイヤル'],['DVや性暴力に遭ったときの保護ホットライン']],free:'通話無料',
+vH:'会館へのアクセス',vLead:'協会の活動は主に暖新新住民会館で行っています。過港郵便局の斜め向かいの路地を入ったところです。角の大きなクリスマスツリーが見えたらもうすぐ！動画で道順を確認して、気軽にお立ち寄りください。',map:'Googleマップで道案内',p1:'活動会場・暖新新住民会館',p1n:'過港郵便局の斜め向かいの路地',p2:'協会所在地・活動は上の会館へお越しください',
+cH:'お問い合わせ',cFb:'Facebookページ',cLinks:'リンク一覧',copy:'© 基隆暖新新住民ケア協会'}
+};
+
+
+// 成果區文字（115年服務成果、114年社區營造）
+const IMG=['story-vn','','train-school','train-poster','vol','net','pro','bag','',''];
+const S115=[['story-vn','越南快閃故事繪本'],['story-th','泰國快閃故事繪本'],['story-id','印尼文化美食分享'],['book','印尼場活動大合照'],['train-school','多元文化宣導列車・暖暖國小'],['train-poster','下一站，越南！'],['vol','志工訓練・香草園'],['net','網絡聯繫會議'],['pro','社工及網絡專業服務人員教育訓練'],['bags','暖新住民收納袋']];
+const GAL=[['y114-group','香遇新世界成果'],['y114-vn','越南新住民走讀暖暖'],['y114-id','心心相印在暖暖・印尼文化'],['y114-garden','香草園導覽'],['y114-food','香草與異國美食工作坊'],['y114-all','香遇新世界活動大合照']];
+const T2={
+zh:{honH:'榮譽與肯定',honY:'115年8月',honT:'基隆市政府感謝狀',honD:'協會參與「114年度基隆市社區規劃師（建築師）駐地輔導計畫」，積極投入社區自主提案計畫「暖新食光花園」，計畫圓滿完成、成果豐碩，獲基隆市政府頒發感謝狀。',honS:'基隆市長 謝國樑 頒發',y1:'115年',y0:'114年',q0:'「',q1:'」',nAct:'活動成果',rH:'新住民家庭服務成果',rLead:'陪伴新住民和家人，從親子共讀、家庭團體到走進社區的多元文化宣導，也和各單位一起把服務網絡串起來。',
+actH:'社區營造：香遇新世界',actLead:'協會把過港一塊荒廢空地整理成香草園，用香草串起不同文化。新住民從被照顧的人，變成帶大家認識家鄉文化的引路人。',
+rs:[['新住民快閃故事繪本','越南、印尼、泰國各一場，新住民家長用母語和華語說家鄉故事，孩子穿上傳統服裝，一起認識不同文化。'],
+['「我們是一家人」家庭動力團體','越南、印尼、泰國新住民家庭一起練習「好好說，也好好聽」，讓家成為彼此支持的地方。'],
+['多元文化宣導列車','走進暖暖國小、暖暖親子館、基隆城際轉運站等地，用家鄉美食和文化故事，讓更多人認識新住民。'],
+['下一站，越南！','在基隆城際轉運站分享越南春捲、涼拌米線和越南麵包，一口家鄉味，一段家鄉故事。'],
+['志工訓練','在暖新住民會館和香草園培訓志工，也辦了志工專業訓練，學習多元文化敏感度與服務倫理。'],
+['網絡聯繫會議與實地觀摩','邀請新住民服務據點和相關單位交流合作，並到暖新住民會館實地觀摩，認識在地資源。'],
+['社工及網絡專業服務人員教育訓練','和社工及第一線服務人員一起學習跨文化服務，看見隱性偏見與微歧視。'],
+['多語宣導文宣與收納袋','編印中文、英文、印尼文等多語宣導文宣，並設計暖新住民收納袋，把求助資源送到大家手上。'],
+['特殊境遇家庭親子活動','為需要更多支持的新住民家庭安排親子合作與家庭共作，累積一起成功的經驗。'],
+['新住民宣導劇團','用戲劇和舞蹈說出新住民的生活故事，變成推廣多元文化的作品。']],
+qs:[['我們的願景很簡單，就是要讓大家感到開心、不再孤單。','理事長 連恩典'],['很開心，終於在暖暖有新的新住民的據點。','印尼新住民 唐莉莉'],['越南的鄉愁與台灣的溫暖在此交會。','越南新住民 武紅春']]},
+
+en:{cap115:["Vietnamese picture book stories", "Thai picture book stories", "Sharing Indonesian food and culture", "Group photo, Indonesian session", "Culture Train at Nuannuan Elementary School", "Next stop: Vietnam!", "Volunteer training in the herb garden", "Network meeting", "Training for social workers", "Nuanxin storage bags"],gal:["Scents of a New World", "Vietnamese residents explore Nuannuan", "Heart to heart: Indonesian culture", "Herb garden tour", "Herbs and world cuisine workshop", "Group photo"],y1:'2026',y0:'2025',nAct:'Our work',rH:'Services for new resident families',rLead:'Supporting new residents and their families: shared reading, family groups, multicultural outreach in the community, and a stronger network of local services.',
+actH:'Community building: Scents of a New World',actLead:'We turned an abandoned lot in Guogang into a herb garden and used herbs to connect cultures. New residents went from being cared for to guiding others into their home cultures.',
+rs:[['Pop-up picture book stories','Three sessions in Vietnamese, Indonesian and Thai. Parents told stories from home in their mother tongue and Mandarin while children wore traditional dress.'],
+['“We Are Family” family groups','Vietnamese, Indonesian and Thai families practiced speaking kindly and listening well, so home becomes a place of support.'],
+['Multicultural Culture Train','Visits to Nuannuan Elementary School, Nuannuan Parent-Child Center, Keelung Intercity Bus Station and more, sharing food and stories from home.'],
+['Next stop: Vietnam!','At Keelung Intercity Bus Station we shared spring rolls, rice noodle salad and bánh mì: a taste of home and a story from home.'],
+['Volunteer training','Volunteers trained at the center and its herb garden, plus a professional session on cultural sensitivity and service ethics.'],
+['Network meeting and site visit','Local service providers met to work together and visited the Nuanxin New Residents Center to see local resources.'],
+['Training for social workers','Social workers and frontline staff learned about cross-cultural services, implicit bias and microaggressions.'],
+['Multilingual leaflets and bags','Leaflets in Chinese, English, Indonesian and more, plus Nuanxin storage bags that put help resources in people’s hands.'],
+['Parent-child day for families in need','Teamwork activities for new resident families who need more support, building shared moments of success.'],
+['New residents’ theatre troupe','Drama and dance that turn new residents’ life stories into works promoting cultural diversity.']],
+qs:[['Our vision is simple: we want everyone to feel happy and never alone.','Lian En-dian, Chairperson'],['I’m so happy there is finally a new residents’ center in Nuannuan.','Tang Li-li, from Indonesia'],['Homesickness for Vietnam and the warmth of Taiwan meet here.','Vu Hong Xuan, from Vietnam']]},
+
+vi:{cap115:["Kể chuyện sách tranh Việt Nam", "Kể chuyện sách tranh Thái Lan", "Chia sẻ ẩm thực văn hóa Indonesia", "Ảnh tập thể buổi Indonesia", "Chuyến tàu đa văn hóa tại trường tiểu học Noãn Noãn", "Ga tiếp theo: Việt Nam!", "Đào tạo tình nguyện viên tại vườn thảo mộc", "Hội nghị kết nối", "Đào tạo nhân viên xã hội", "Túi đựng Noãn Tân"],gal:["Hương thơm thế giới mới", "Tân di dân Việt Nam dạo quanh Noãn Noãn", "Tâm đầu ý hợp: văn hóa Indonesia", "Tham quan vườn thảo mộc", "Workshop thảo mộc và ẩm thực", "Ảnh tập thể"],y1:'2026',y0:'2025',nAct:'Thành quả',rH:'Thành quả phục vụ gia đình tân di dân',rLead:'Đồng hành cùng tân di dân và gia đình: đọc sách cùng con, nhóm gia đình, tuyên truyền đa văn hóa trong cộng đồng và kết nối mạng lưới dịch vụ.',
+actH:'Xây dựng cộng đồng: Hương thơm thế giới mới',actLead:'Hội đã biến một khu đất bỏ hoang ở Quá Cảng thành vườn thảo mộc, dùng thảo mộc kết nối các nền văn hóa. Tân di dân từ người được chăm sóc trở thành người dẫn đường giới thiệu văn hóa quê hương.',
+rs:[['Kể chuyện sách tranh','Ba buổi Việt Nam, Indonesia, Thái Lan. Phụ huynh kể chuyện quê nhà bằng tiếng mẹ đẻ và tiếng Hoa, các em mặc trang phục truyền thống.'],
+['Nhóm gia đình “Chúng ta là một nhà”','Các gia đình Việt Nam, Indonesia, Thái Lan cùng luyện tập “nói nhẹ nhàng, lắng nghe trọn vẹn”, để gia đình là nơi nâng đỡ nhau.'],
+['Chuyến tàu tuyên truyền đa văn hóa','Đến trường tiểu học Noãn Noãn, trung tâm thân tử Noãn Noãn, bến xe liên tỉnh Cơ Long…, chia sẻ món ăn và câu chuyện quê hương.'],
+['Ga tiếp theo: Việt Nam!','Tại bến xe liên tỉnh Cơ Long, chia sẻ chả giò, bún trộn và bánh mì: một miếng hương vị quê, một câu chuyện quê nhà.'],
+['Đào tạo tình nguyện viên','Đào tạo tình nguyện viên tại hội quán và vườn thảo mộc, cùng khóa chuyên môn về nhạy cảm văn hóa và đạo đức phục vụ.'],
+['Hội nghị kết nối và tham quan','Các đơn vị phục vụ tân di dân giao lưu hợp tác và tham quan Hội quán Tân Di Dân Noãn Tân để biết thêm nguồn lực địa phương.'],
+['Đào tạo cho nhân viên xã hội','Nhân viên xã hội và nhân viên tuyến đầu học về phục vụ liên văn hóa, định kiến ngầm và kỳ thị vi mô.'],
+['Tờ rơi đa ngôn ngữ và túi đựng','Tờ rơi tiếng Hoa, Anh, Indonesia…, cùng túi đựng Noãn Tân, đưa thông tin hỗ trợ đến tay mọi người.'],
+['Hoạt động cha mẹ và con cho gia đình hoàn cảnh đặc biệt','Hoạt động hợp tác cho các gia đình cần thêm hỗ trợ, cùng nhau tạo nên những trải nghiệm thành công.'],
+['Đoàn kịch tân di dân','Dùng kịch và múa kể câu chuyện cuộc sống của tân di dân, thành tác phẩm quảng bá đa văn hóa.']],
+qs:[['Tầm nhìn của chúng tôi rất đơn giản: để mọi người vui vẻ và không còn cô đơn.','Chủ tịch hội Liên Ân Điển'],['Rất vui vì cuối cùng Noãn Noãn đã có điểm sinh hoạt mới cho tân di dân.','Đường Lỵ Lỵ, đến từ Indonesia'],['Nỗi nhớ quê Việt Nam và sự ấm áp của Đài Loan gặp nhau ở đây.','Vũ Hồng Xuân, đến từ Việt Nam']]},
+
+id:{cap115:["Cerita bergambar Vietnam", "Cerita bergambar Thailand", "Berbagi makanan dan budaya Indonesia", "Foto bersama sesi Indonesia", "Kereta budaya di SD Nuannuan", "Stasiun berikutnya: Vietnam!", "Pelatihan relawan di taman rempah", "Rapat jaringan", "Pelatihan pekerja sosial", "Tas penyimpanan Nuanxin"],gal:["Aroma Dunia Baru", "Penduduk baru Vietnam menjelajah Nuannuan", "Sehati: budaya Indonesia", "Tur taman rempah", "Workshop rempah dan masakan dunia", "Foto bersama"],y1:'2026',y0:'2025',nAct:'Hasil kegiatan',rH:'Layanan untuk keluarga penduduk baru',rLead:'Mendampingi penduduk baru dan keluarganya: membaca bersama anak, kelompok keluarga, sosialisasi multibudaya di masyarakat, dan jaringan layanan yang lebih kuat.',
+actH:'Pembangunan komunitas: Aroma Dunia Baru',actLead:'Kami mengubah lahan kosong di Guogang menjadi taman rempah, dan memakai rempah untuk menghubungkan budaya. Penduduk baru yang dulu didampingi kini menjadi pemandu budaya kampung halamannya.',
+rs:[['Cerita buku bergambar kilat','Tiga sesi: Vietnam, Indonesia, Thailand. Orang tua bercerita tentang kampung halaman dalam bahasa ibu dan Mandarin, anak-anak memakai baju tradisional.'],
+['Kelompok keluarga “Kita Satu Keluarga”','Keluarga dari Vietnam, Indonesia dan Thailand berlatih berbicara dengan baik dan mendengar dengan baik, agar rumah jadi tempat saling mendukung.'],
+['Kereta sosialisasi multibudaya','Berkunjung ke SD Nuannuan, Pusat Orang Tua-Anak Nuannuan, Terminal Antarkota Keelung dan lainnya, berbagi makanan dan cerita kampung halaman.'],
+['Stasiun berikutnya: Vietnam!','Di Terminal Antarkota Keelung kami berbagi lumpia, salad bihun dan roti bánh mì: rasa kampung halaman dan ceritanya.'],
+['Pelatihan relawan','Relawan dilatih di balai dan taman rempah, plus pelatihan profesional tentang kepekaan budaya dan etika layanan.'],
+['Rapat jaringan dan kunjungan lapangan','Lembaga layanan penduduk baru bertemu untuk bekerja sama dan mengunjungi Balai Penduduk Baru Nuanxin.'],
+['Pelatihan pekerja sosial','Pekerja sosial dan petugas lapangan belajar layanan lintas budaya, bias tersembunyi dan mikroagresi.'],
+['Brosur multibahasa dan tas','Brosur dalam bahasa Mandarin, Inggris, Indonesia dan lainnya, serta tas penyimpanan Nuanxin berisi info bantuan.'],
+['Kegiatan orang tua dan anak untuk keluarga rentan','Kegiatan kerja sama untuk keluarga penduduk baru yang butuh dukungan lebih, membangun pengalaman sukses bersama.'],
+['Kelompok teater penduduk baru','Drama dan tari yang mengangkat kisah hidup penduduk baru menjadi karya untuk mempromosikan keberagaman budaya.']],
+qs:[['Visi kami sederhana: membuat semua orang bahagia dan tidak lagi kesepian.','Ketua Lian En-dian'],['Senang sekali, akhirnya ada pusat penduduk baru di Nuannuan.','Tang Li-li, dari Indonesia'],['Rindu kampung Vietnam dan kehangatan Taiwan bertemu di sini.','Vu Hong Xuan, dari Vietnam']]},
+
+th:{cap115:["นิทานภาพเวียดนาม", "นิทานภาพไทย", "แบ่งปันอาหารและวัฒนธรรมอินโดนีเซีย", "ภาพหมู่รอบอินโดนีเซีย", "รถไฟวัฒนธรรมที่โรงเรียนประถมหนวนหนวน", "สถานีต่อไป: เวียดนาม!", "อบรมอาสาสมัครที่สวนสมุนไพร", "ประชุมเครือข่าย", "อบรมนักสังคมสงเคราะห์", "ถุงหนวนซิน"],gal:["กลิ่นหอมแห่งโลกใหม่", "ผู้อพยพใหม่ชาวเวียดนามเดินเที่ยวหนวนหนวน", "ใจถึงใจ: วัฒนธรรมอินโดนีเซีย", "นำชมสวนสมุนไพร", "เวิร์กช็อปสมุนไพรและอาหารนานาชาติ", "ภาพหมู่"],y1:'2026',y0:'2025',nAct:'ผลงาน',rH:'ผลงานบริการครอบครัวผู้อพยพใหม่',rLead:'อยู่เคียงข้างผู้อพยพใหม่และครอบครัว ตั้งแต่การอ่านหนังสือกับลูก กลุ่มครอบครัว ไปจนถึงการเผยแพร่พหุวัฒนธรรมในชุมชน และเชื่อมเครือข่ายบริการ',
+actH:'การสร้างชุมชน: กลิ่นหอมแห่งโลกใหม่',actLead:'สมาคมเปลี่ยนที่ดินรกร้างในกั้วกั่งให้เป็นสวนสมุนไพร ใช้สมุนไพรเชื่อมวัฒนธรรม ผู้อพยพใหม่จากผู้ที่ได้รับการดูแล กลายเป็นผู้นำพาให้คนอื่นรู้จักวัฒนธรรมบ้านเกิด',
+rs:[['เล่านิทานภาพแบบแฟลช','สามรอบ: เวียดนาม อินโดนีเซีย ไทย ผู้ปกครองเล่าเรื่องบ้านเกิดเป็นภาษาแม่และภาษาจีน เด็ก ๆ ใส่ชุดประจำชาติ'],
+['กลุ่มครอบครัว “เราคือครอบครัวเดียวกัน”','ครอบครัวจากเวียดนาม อินโดนีเซีย ไทย ฝึก “พูดดี ๆ และฟังดี ๆ” ให้บ้านเป็นที่พึ่งพากัน'],
+['รถไฟเผยแพร่พหุวัฒนธรรม','ไปที่โรงเรียนประถมหนวนหนวน ศูนย์พ่อแม่ลูกหนวนหนวน สถานีขนส่งระหว่างเมืองจีหลง ฯลฯ แบ่งปันอาหารและเรื่องเล่าบ้านเกิด'],
+['สถานีต่อไป: เวียดนาม!','ที่สถานีขนส่งระหว่างเมืองจีหลง แบ่งปันปอเปี๊ยะสด ยำเส้นหมี่ และบั๋นหมี่ รสชาติบ้านเกิดหนึ่งคำ เรื่องเล่าหนึ่งเรื่อง'],
+['อบรมอาสาสมัคร','อบรมอาสาสมัครที่ศูนย์และสวนสมุนไพร และอบรมวิชาชีพเรื่องความละเอียดอ่อนทางวัฒนธรรมและจริยธรรมการบริการ'],
+['ประชุมเครือข่ายและศึกษาดูงาน','หน่วยงานบริการผู้อพยพใหม่พบปะร่วมมือกัน และมาดูงานที่ศูนย์ผู้อพยพใหม่หนวนซิน'],
+['อบรมนักสังคมสงเคราะห์','นักสังคมสงเคราะห์และเจ้าหน้าที่ด่านหน้าเรียนรู้การบริการข้ามวัฒนธรรม อคติแฝง และการเหยียดแบบแนบเนียน'],
+['แผ่นพับหลายภาษาและถุงผ้า','แผ่นพับภาษาจีน อังกฤษ อินโดนีเซีย ฯลฯ และถุงหนวนซิน ส่งข้อมูลความช่วยเหลือถึงมือทุกคน'],
+['กิจกรรมพ่อแม่ลูกสำหรับครอบครัวที่ต้องการความช่วยเหลือ','กิจกรรมร่วมมือสำหรับครอบครัวผู้อพยพใหม่ที่ต้องการการสนับสนุนมากขึ้น สร้างประสบการณ์สำเร็จร่วมกัน'],
+['คณะละครผู้อพยพใหม่','ใช้ละครและการเต้นเล่าเรื่องชีวิตผู้อพยพใหม่ เป็นผลงานส่งเสริมพหุวัฒนธรรม']],
+qs:[['วิสัยทัศน์ของเราง่าย ๆ คืออยากให้ทุกคนมีความสุขและไม่โดดเดี่ยว','นายกสมาคม เหลียน เอินเตี่ยน'],['ดีใจมากที่ในที่สุดหนวนหนวนก็มีศูนย์ผู้อพยพใหม่','ถัง ลี่ลี่ จากอินโดนีเซีย'],['ความคิดถึงบ้านที่เวียดนามและความอบอุ่นของไต้หวันมาพบกันที่นี่','หวู ห่ง ซวน จากเวียดนาม']]},
+
+ja:{cap115:["ベトナムの絵本ストーリー", "タイの絵本ストーリー", "インドネシアの料理と文化", "インドネシア回の集合写真", "暖暖小学校での多文化トレイン", "次の駅はベトナム！", "ハーブ園でのボランティア研修", "ネットワーク会議", "ソーシャルワーカー研修", "暖新の収納袋"],gal:["香りでつながる新世界", "ベトナム出身の新住民が暖暖を散策", "心をつなぐインドネシア文化", "ハーブ園ガイド", "ハーブと各国料理ワークショップ", "集合写真"],y1:'115年（2026年）',y0:'114年（2025年）',q0:'「',q1:'」',nAct:'活動実績',rH:'新住民家庭サービスの実績',rLead:'親子の読み聞かせや家族グループ、地域での多文化啓発を通して新住民とその家族に寄り添い、関係機関とのネットワークも広げてきました。',
+actH:'まちづくり：香りでつながる新世界',actLead:'過港の空き地をハーブ園に変え、ハーブで文化をつなぎました。支えられる側だった新住民が、ふるさとの文化を紹介する案内人になりました。',
+rs:[['新住民フラッシュ絵本ストーリー','ベトナム・インドネシア・タイの3回。保護者が母語と中国語でふるさとの物語を語り、子どもたちは民族衣装で参加しました。'],
+['「家族はひとつ」家族グループ','ベトナム・インドネシア・タイの家族が「上手に話し、よく聴く」練習をし、家を支え合える場所にしました。'],
+['多文化啓発トレイン','暖暖小学校、暖暖親子館、基隆都市間バスターミナルなどを訪れ、ふるさとの料理と物語を紹介しました。'],
+['次の駅はベトナム！','基隆都市間バスターミナルで生春巻き、ブン、バインミーを紹介。ふるさとの味とふるさとの物語を届けました。'],
+['ボランティア研修','会館とハーブ園でボランティアを育成し、文化的感受性やサービス倫理を学ぶ専門研修も行いました。'],
+['ネットワーク会議と現地見学','新住民支援の関係機関が交流・連携し、暖新新住民会館を見学して地域資源を知りました。'],
+['ソーシャルワーカー研修','ソーシャルワーカーや現場職員が異文化サービス、無意識の偏見、マイクロアグレッションを学びました。'],
+['多言語リーフレットと収納袋','中国語・英語・インドネシア語などのリーフレットと暖新の収納袋で、支援情報を手元に届けました。'],
+['特別な支援が必要な家庭の親子活動','より支援が必要な新住民家庭のために親子協力の活動を行い、一緒に成功する体験を重ねました。'],
+['新住民啓発劇団','演劇とダンスで新住民の暮らしの物語を伝え、多文化を広める作品にしました。']],
+qs:[['私たちの願いはシンプルです。みんなが楽しく、孤独を感じないこと。','理事長 連恩典'],['暖暖にやっと新しい新住民の拠点ができて、とてもうれしいです。','インドネシア出身 唐莉莉'],['ベトナムへの郷愁と台湾のぬくもりが、ここで出会いました。','ベトナム出身 武紅春']]}
+};
+for(const l in T2)Object.assign(T[l],T2[l]);
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+function render(code){
+  const t=T[code]||T.zh;
+  document.documentElement.lang=t.lang;
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=t[el.dataset.t];if(typeof v==='string')el.textContent=v});
+  $('zhName').hidden=code==='zh';
+  $('rs').innerHTML=t.rs.map(([h,p],i)=>`<article class="${IMG[i]?'':'np'}">${IMG[i]?`<img src="${IMG[i]}.jpg" alt="${esc(h)}" loading="lazy">`:''}<div class="tx"><h3>${esc(h)}</h3><p>${esc(p)}</p></div></article>`).join('');
+  $('qs').innerHTML=t.qs.map(([q,w])=>`<blockquote><p>${t.q0||'“'}${esc(q)}${t.q1||'”'}</p><cite>${esc(w)}</cite></blockquote>`).join('');
+  $('acts').innerHTML=t.acts.map(([a,b,c])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b>${esc(c)}</div>`).join('');
+  const ju=[URLS.info,URLS.join,URLS.form];
+  $('joins').innerHTML=t.joins.map(([n,d],i)=>`<a href="${ju[i]}"><b>${esc(n)} →</b><small>${esc(d)}</small></a>`).join('');
+  const r=t.res;
+  $('res').innerHTML=
+    `<a href="${URLS.ifi}"><b>${esc(r[0][0])} →</b><small>${esc(r[0][1])}</small></a>`+
+    `<a href="${URLS.line}"><b>${esc(r[1][0])} →</b><small>${esc(r[1][1])}</small></a>`+
+    `<a href="tel:1990"><small>${esc(t.free)}</small><em>1990</em><small>${esc(r[2][0])}</small></a>`+
+    `<a href="tel:113"><small>${esc(t.free)}</small><em>113</em><small>${esc(r[3][0])}</small></a>`;
+  $('lang').value=code;
+}
+
+function pick(){
+  try{const s=localStorage.getItem('nx-lang');if(s&&T[s])return s}catch(e){}
+  const h=location.hash.slice(1);if(T[h])return h;
+  const n=(navigator.language||'').toLowerCase().slice(0,2);
+  return T[n]&&n!=='zh'?n:'zh';
+}
+
+$('lang').addEventListener('change',e=>{const c=e.target.value;try{localStorage.setItem('nx-lang',c)}catch(_){}render(c)});
+const SHOWS=[];
+function makeShow(id,list,key){
+  const el=$(id),sl=el.querySelector('.sl'),dt=el.querySelector('.dots'),cap=el.querySelector('figcaption');
+  sl.innerHTML=list.map(([f,a],i)=>`<img src="${f}.jpg" alt="${a}" class="${i?'':'on'}" ${i?'loading="lazy"':''}>`).join('');
+  dt.innerHTML=list.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+  const ims=[...sl.children],ds=[...dt.children];let cur=0,timer=null;
+  const go=n=>{cur=(n+list.length)%list.length;ims.forEach((m,i)=>m.classList.toggle('on',i===cur));ds.forEach((d,i)=>d.classList.toggle('on',i===cur));const c=(T[$('lang').value]||T.zh)[key];cap.textContent=c?.[cur]||list[cur][1];ims[cur].alt=cap.textContent};
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const play=()=>{clearInterval(timer);if(!still)timer=setInterval(()=>go(cur+1),3500)};
+  el.querySelector('.pv').onclick=()=>{go(cur-1);play()};el.querySelector('.nx').onclick=()=>{go(cur+1);play()};
+  el.addEventListener('mouseenter',()=>clearInterval(timer));el.addEventListener('mouseleave',play);
+  let x0=null;el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  el.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(cur+(dx<0?1:-1));play()}x0=null});
+  SHOWS.push(()=>go(cur));go(0);play();
+}
+makeShow('show115',S115,'cap115');
+makeShow('gal',GAL,'gal');
+$('lang').addEventListener('change',()=>SHOWS.forEach(f=>f()));
+render(pick());SHOWS.forEach(f=>f());
+
+const cols=[['#d8322b','#ffc83d'],['#ffc83d','#1767b0'],['#2fa36b','#d8322b'],['#ffffff','#2fa36b'],['#ff8a3d','#14233a']];
+$('ppl').innerHTML=[150,205,260,315,370].map((x,i)=>{
+ const [shirt,hair]=cols[i],y=i%2?222:212;
+ return `<path d="M${x-16} ${y+36} h32 l6 48 h-44Z" fill="${shirt}" stroke="#14233a" stroke-width="2.5"/>
+ <circle cx="${x}" cy="${y+16}" r="16" fill="#f3c9a0" stroke="#14233a" stroke-width="2.5"/>
+ <path d="M${x-16} ${y+12} q16-22 32 0 q-16-8-32 0Z" fill="${hair}" stroke="#14233a" stroke-width="2.5"/>
+ <circle cx="${x-5}" cy="${y+17}" r="2" fill="#14233a"/><circle cx="${x+5}" cy="${y+17}" r="2" fill="#14233a"/>
+ <path d="M${x-5} ${y+24} q5 4 10 0" stroke="#14233a" stroke-width="2" fill="none"/>
+ <path d="M${x-16} ${y+44} L${x-38} ${y+56} M${x+16} ${y+44} L${x+38} ${y+56}" stroke="#14233a" stroke-width="5"/>`;
+}).join('');
+}
+</script>
+</body>
+</html>
