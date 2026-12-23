@@ -94,6 +94,108 @@ nav .scroll a:hover{background:#ffffff22}
   </svg>
 </div></header>
 
+<!-- ===== 家鄉到基隆：卡片動畫（開始）。不想要時，刪掉「開始」到「結束」整段即可 ===== -->
+<section class="band" id="journey"><div class="wrap">
+<style>
+.jn-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.jn-top .lead{margin:0}
+.jn-ctl{display:flex;flex-wrap:wrap;gap:8px}
+.jn-ctl button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px "Noto Sans TC","Noto Sans Thai",sans-serif;cursor:pointer}
+.jn-ctl button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.jn-ctl button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.jn{position:relative;display:grid;gap:12px;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);grid-template-areas:"bd bd bd sc sc" "fd ck pp sc sc" "fd hb tk tk go" "hd hd tk tk vs"}
+.jn>div,.jn>a{position:relative;overflow:hidden;border-radius:20px;padding:16px;text-decoration:none;line-height:1.35;font-size:15px}
+.jn b{font-family:Huninn,"Noto Sans TC","Noto Sans Thai",sans-serif;font-weight:400;font-size:21px;display:block;line-height:1.25}
+.jn svg{display:block}
+.jn .pop{animation:jnpop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes jnpop{0%{transform:scale(.94)}55%{transform:scale(1.025)}100%{transform:none}}
+.j-bd{grid-area:bd;background:#14233a;color:#ffc83d;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.j-fl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.j-fl i{font:400 clamp(22px,3.6vw,42px)/1 Huninn,"Noto Sans TC","Noto Sans Thai",sans-serif;color:#fff;background:linear-gradient(#2b3f5f 49%,#0b1626 49%,#0b1626 51%,#24364f 51%);border-radius:7px;height:1.75em;display:grid;place-items:center}
+.j-rt{font-weight:700;font-size:17px}
+.j-sc{grid-area:sc;background:#bfe3fb;color:#14233a;min-height:230px}
+.j-sc svg{position:absolute;inset:0;width:100%;height:100%}
+.j-sc b{position:relative;max-width:11em}
+.j-sun,.j-rain,.j-umb,.j-sky{transition:opacity .8s,transform .8s}
+.j-rain,.j-umb,.j-sky{opacity:0}
+.wet .j-rain,.wet .j-umb,.wet .j-sky{opacity:1}.wet .j-sun{transform:translateY(-130px)}
+.j-rain g{animation:jnrain .7s linear infinite}@keyframes jnrain{to{transform:translate(-10px,40px)}}
+.j-boat{animation:jnboat 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}
+@keyframes jnboat{0%,100%{transform:rotate(-4deg)}50%{transform:translateY(-7px) rotate(4deg)}}
+.j-wave{animation:jnwave 5s linear infinite}@keyframes jnwave{to{transform:translateX(-100px)}}
+.j-fd{grid-area:fd;background:#ffc83d;color:#14233a;display:flex;flex-direction:column}
+.j-fd svg{width:100%;max-width:190px;margin:auto}
+.j-st{animation:jnst 2.4s ease-in-out infinite}@keyframes jnst{50%{transform:translateY(-5px)}}
+.j-ck{grid-area:ck;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.j-ck svg{width:72px}.j-ck line{transition:transform .9s cubic-bezier(.4,1.3,.5,1)}
+.j-pp{grid-area:pp;background:#1767b0;color:#fff}
+.j-pp svg{width:100%;max-width:200px;margin:6px auto 0}
+.j-pp g.sp{opacity:0;transform:scale(1.8);transform-box:fill-box;transform-origin:center;transition:opacity .2s,transform .35s cubic-bezier(.4,1.5,.5,1)}
+.j-pp g.sp.on{opacity:1;transform:none}
+.j-hb{grid-area:hb;background:#d9f0dc;color:#14402a}
+.j-hb svg{width:110px;margin:4px auto -18px}
+.j-lf{transform-box:fill-box;transform-origin:50% 100%;animation:jnlf 3.4s ease-in-out infinite}@keyframes jnlf{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+.j-tk{grid-area:tk;background:#d8322b;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.j-tk .tr{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-family:Huninn,"Noto Sans TC","Noto Sans Thai",sans-serif;font-size:clamp(25px,3.2vw,40px);line-height:1.15}.j-tk .tr span{max-width:100%}
+.j-tk .tr svg{flex:none;width:34px}
+.j-bar{height:58px;border-radius:10px;background:#fff;padding:9px 14px;transform-origin:0 0;transition:transform .5s cubic-bezier(.4,1.6,.5,1)}
+.j-bar span{display:block;height:100%;background:repeating-linear-gradient(90deg,#14233a 0 3px,#fff 3px 6px,#14233a 6px 7px,#fff 7px 12px,#14233a 12px 17px,#fff 17px 19px)}
+.torn .j-bar{transform:rotate(2.5deg) translateY(3px)}
+.j-go{grid-area:go;background:var(--sun);color:#14233a;display:flex;flex-direction:column;justify-content:space-between}
+.j-vs{grid-area:vs;background:var(--sea2);color:var(--ink);display:flex;flex-direction:column;justify-content:space-between}
+.j-go:hover b,.j-vs:hover b{text-decoration:underline;text-underline-offset:4px}
+.j-go svg,.j-vs svg{width:36px}
+.j-hd{grid-area:hd;background:#ffe3df;color:#14233a;padding-bottom:0!important;display:flex;flex-direction:column;justify-content:space-between}
+.j-hd svg{width:100%;max-width:380px;margin:0 auto}
+.j-pn{animation:jnhop 1.6s ease-in-out infinite}@keyframes jnhop{50%{transform:translateY(-6px)}}
+.jn>svg.j-air{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
+.jn.stop *{animation-play-state:paused!important}.jn.stop .pop{animation:none}
+@media(max-width:760px){.jn-top>*{max-width:100%}.jn-ctl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px;margin:-4px}.jn-ctl button{flex:none}.j-sc{min-height:300px}.jn{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"bd bd" "sc sc" "fd ck" "fd hb" "tk tk" "pp go" "pp vs" "hd hd"}.jn>div,.jn>a{padding:14px}.jn b{font-size:19px}.j-pp{display:flex;flex-direction:column}.j-pp svg{margin:auto}.j-fl i{border-radius:5px}.j-fl{gap:4px}.j-tk{min-height:200px}}
+</style>
+<div class="jn-top">
+  <div><h2 data-j="h">從家鄉，飛到基隆的家</h2><p class="lead" data-j="lead"></p></div>
+  <div class="jn-ctl" id="jnCtl"></div>
+</div>
+<div class="jn" id="jn">
+  <div class="j-bd" data-k="bd"><div class="j-fl" id="jnFl" role="img"></div><div class="j-rt" id="jnRt"></div></div>
+  <div class="j-sc" data-k="sc">
+    <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <rect class="j-sky" x="-200" y="-200" width="800" height="520" fill="#a9bccd"/>
+      <g class="j-sun"><circle cx="325" cy="70" r="36" fill="#ffc83d"/><g stroke="#ffc83d" stroke-width="7" stroke-linecap="round"><path d="M325 14v-8M325 134v-8M269 70h-8M389 70h-8M285 30l-6-6M371 116l-6-6M285 110l-6 6M371 24l-6 6"/></g></g>
+      <path d="M-200 215Q-60 130 60 190T260 170T420 185T600 150V320H-200Z" fill="#7dbb8f"/>
+      <g stroke="#14233a" stroke-width="2.5"><path d="M252 210v-34h34v34" fill="#ff8a3d"/><path d="M286 210v-50h30v50" fill="#fff"/><path d="M316 210v-38h36v38" fill="#ffc83d"/><path d="M352 210v-28h30v28" fill="#e98a9c"/></g>
+      <g fill="#14233a"><path d="M262 186h6v8h-6zM274 186h6v8h-6zM293 170h6v8h-6zM304 170h6v8h-6zM293 186h6v8h-6zM304 186h6v8h-6zM325 182h6v8h-6zM338 182h6v8h-6zM364 191h6v8h-6z"/></g>
+      <rect x="-200" y="208" width="800" height="112" fill="#3f97d8"/>
+      <path class="j-wave" d="M-200 236q25-16 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0V320H-200Z" fill="#2b7fc4"/>
+      <g class="j-boat" stroke="#14233a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <g class="j-umb"><path d="M172 196V120" fill="none"/><path d="M120 142q8-46 52-46t52 46q-13-11-26 0-13-11-26 0-13-11-26 0-13-11-26 0Z" fill="#d8322b"/></g>
+        <path d="M128 240q0-36 22-36t22 36Z" fill="#ffc83d"/><circle cx="150" cy="188" r="17" fill="#f3c9a0"/><path d="M133 186q2-22 17-22t17 22q-17-12-34 0Z" fill="#14233a"/><path d="M144 193q6 6 12 0" fill="none"/><path d="M162 216l10-18" fill="none"/>
+        <path d="M84 236h146l-22 40H108Z" fill="#fff"/><path d="M89 246h135l-5 9H94Z" fill="#d8322b"/>
+      </g>
+      <path class="j-wave" style="animation-duration:3.6s" d="M-200 274q25-16 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0V330H-200Z" fill="#1767b0"/>
+      <g class="j-rain"><g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8" id="jnRain"></g></g>
+    </svg><b id="jnSky"></b></div>
+  <div class="j-fd" data-k="fd"><span data-j="taste"></span><b id="jnFn"></b><svg viewBox="0 0 160 150" id="jnFd" aria-hidden="true"></svg></div>
+  <div class="j-ck" data-k="ck"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="#fff" stroke="#14233a" stroke-width="4"/><path d="M40 9v5M40 66v5M9 40h5M66 40h5" stroke="#14233a" stroke-width="3"/><line id="jnHh" x1="40" y1="40" x2="40" y2="23" stroke="#14233a" stroke-width="5" stroke-linecap="round" style="transform-origin:40px 40px"/><line id="jnMh" x1="40" y1="40" x2="40" y2="14" stroke="#d8322b" stroke-width="3.5" stroke-linecap="round" style="transform-origin:40px 40px"/></svg><span id="jnTm"></span></div>
+  <div class="j-pp" data-k="pp"><span data-j="pass"></span><svg viewBox="0 0 200 96" id="jnPp" aria-hidden="true"></svg></div>
+  <div class="j-hb" data-k="hb"><span data-j="herb"></span><svg viewBox="0 0 110 100" aria-hidden="true"><g class="j-lf" stroke="#14402a" stroke-width="2.5" stroke-linejoin="round"><path d="M55 74V14" fill="none"/><path d="M55 60q-28 2-34-18 26-4 34 18ZM55 60q28 2 34-18-26-4-34 18ZM55 38q-22 0-27-16 21-3 27 16ZM55 38q22 0 27-16-21-3-27 16ZM55 20q-10-8 0-18 10 10 0 18Z" fill="#4fb573"/></g><path d="M30 70h50l-6 30H36Z" fill="#e98a4b" stroke="#14402a" stroke-width="2.5"/></svg></div>
+  <div class="j-tk" data-k="tk"><span data-j="tk1"></span><div class="tr"><span id="jnFr"></span><svg viewBox="0 0 34 24" fill="none" stroke="#ffc83d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h27M21 3l9 9-9 9"/></svg><span data-j="nn"></span></div><span data-j="tk2"></span><div class="j-bar"><span></span></div></div>
+  <a class="j-go" href="#join" data-k="go"><b data-j="join"></b><svg viewBox="0 0 24 24" fill="none" stroke="#14233a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+  <a class="j-vs" href="#visit" data-k="vs"><b data-j="visit"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 23C5 15 4 12 4 9a8 8 0 0 1 16 0c0 3-1 6-8 14Z" fill="#d8322b"/><circle cx="12" cy="9" r="3" fill="#fff"/></svg></a>
+  <div class="j-hd" data-k="hd"><b data-j="hand"></b><svg viewBox="0 0 380 92" id="jnHd" aria-hidden="true"></svg></div>
+  <svg class="j-air" aria-hidden="true"><defs><mask id="jnM" maskUnits="userSpaceOnUse" x="-200" y="-200" width="3000" height="4000"><path id="jnMp" fill="none" stroke="#fff" stroke-width="12" pathLength="100"/></mask></defs>
+    <g mask="url(#jnM)"><path id="jnP0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="9 11"/><path id="jnP" fill="none" stroke="#14233a" stroke-width="3" stroke-linecap="round" stroke-dasharray="9 11"/></g>
+    <g id="jnK" opacity="0"><g id="jnKs" stroke-linejoin="round">
+      <path d="M46 0q-10-12-26-10Q16-42-14-60q6 24-6 48l-26-12 8 24-8 24 26-12q12 24 6 48Q16 42 20 10 36 12 46 0Z" fill="#fff" stroke="#fff" stroke-width="12"/>
+      <path d="M-18-8l-28-16 9 24-9 24 28-16Z" fill="#7a4a2b" stroke="#14233a" stroke-width="2.5"/>
+      <g id="jnW"><path d="M20-8Q16-42-14-60q6 26-8 52Z" fill="#9a6238" stroke="#14233a" stroke-width="2.5"/><path d="M20 8Q16 42-14 60q6-26-8-52Z" fill="#9a6238" stroke="#14233a" stroke-width="2.5"/><path d="M4-30q-4-10-10-16 1 10-1 18ZM4 30q-4 10-10 16 1-10-1-18Z" fill="#ffe9c9"/></g>
+      <path d="M46 0q-10-12-28-11-24 1-40 11 16 10 40 11Q36 12 46 0Z" fill="#7a4a2b" stroke="#14233a" stroke-width="2.5"/>
+      <path d="M40-5l14 5-14 5Z" fill="#ffc83d" stroke="#14233a" stroke-width="2"/><circle cx="33" cy="-5" r="2.4" fill="#14233a"/><circle cx="33" cy="5" r="2.4" fill="#14233a"/><path d="M20-11q5 11 0 22l-7 0q4-11 0-22Z" fill="#d8322b" stroke="#14233a" stroke-width="2"/>
+    </g></g></svg>
+</div>
+</div></section>
+<!-- ===== 家鄉到基隆：卡片動畫（結束） ===== -->
+
 <section class="band" id="about"><div class="wrap">
 <style>
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -508,6 +610,88 @@ $('ppl').innerHTML=[150,205,260,315,370].map((x,i)=>{
  <path d="M${x-5} ${y+24} q5 4 10 0" stroke="#14233a" stroke-width="2" fill="none"/>
  <path d="M${x-16} ${y+44} L${x-38} ${y+56} M${x+16} ${y+44} L${x+38} ${y+56}" stroke="#14233a" stroke-width="5"/>`;
 }).join('');
+}
+</script>
+<!-- 卡片動畫的程式 -->
+<script>
+{
+const $=id=>document.getElementById(id),box=$('jn'),sel=$('lang');
+// 動畫文字：每種語言一組。food 順序＝越南、印尼、泰國、日本、大陸、港澳、美國、韓國
+const J={
+zh:{h:'從家鄉，飛到基隆的家',lead:'跟著基隆的老鷹，拜訪每一位朋友的家鄉。',kl:'基隆',nn:'暖暖',taste:'家鄉味',food:['越南河粉','印尼炒飯','泰式酸辣湯','日式飯糰','天長地久','菠蘿油','漢堡','韓式拌飯'],kr:'韓國',cn:'大陸地區',hk:'港澳地區',ny:'紐約',now:'現在',pass:'每個家鄉，都是一枚印章',herb:'香草園裡的新芽',tk1:'歡迎搭乘暖新號',tk2:'這裡永遠留一個位子給你',join:'我想加入協會',visit:'來會館坐坐',hand:'手牽手，心連心',sun:'放晴了，去港邊走走',rain:'下雨了，我們一起撐傘',stop:'暫停動畫',play:'播放動畫'},
+en:{h:'From your hometown to a home in Keelung',lead:'Follow Keelung’s black kite to the places our friends come from.',kl:'Keelung',nn:'Nuannuan',taste:'A taste of home',food:['Pho','Fried rice','Tom yum soup','Rice ball','Tian chang di jiu (sweet fried dumpling)','Pineapple bun with butter','Hamburger','Bibimbap'],cn:'Mainland China',hk:'Hong Kong & Macau',ny:'New York',now:'time now',pass:'Every hometown is a stamp',herb:'New shoots in the herb garden',tk1:'Welcome aboard',tk2:'There is always a seat for you',join:'Join us',visit:'Visit the center',hand:'Hand in hand, heart to heart',sun:'Sunny! Let’s walk by the harbor',rain:'Rain? We’ll share an umbrella',stop:'Pause animation',play:'Play animation'},
+vi:{h:'Từ quê hương đến mái nhà ở Cơ Long',lead:'Cùng chim diều hâu của Cơ Long ghé thăm quê hương của mọi người.',kl:'Cơ Long',nn:'Noãn Noãn',taste:'Hương vị quê nhà',food:['Phở','Cơm chiên','Canh tom yum','Cơm nắm','Thiên trường địa cửu (bánh chiên ngọt)','Bánh dứa kẹp bơ','Hamburger','Cơm trộn Hàn Quốc'],cn:'Trung Quốc đại lục',hk:'Hồng Kông & Ma Cao',ny:'New York',now:'bây giờ',pass:'Mỗi quê hương là một con dấu',herb:'Mầm non trong vườn thảo mộc',tk1:'Chào mừng bạn lên tàu',tk2:'Luôn có một chỗ dành cho bạn',join:'Tham gia hội',visit:'Ghé thăm hội quán',hand:'Tay trong tay, lòng bên lòng',sun:'Nắng rồi, ra cảng dạo chơi nhé',rain:'Mưa rồi, mình che chung ô nhé',stop:'Tạm dừng',play:'Phát'},
+id:{h:'Dari kampung halaman ke rumah di Keelung',lead:'Ikuti burung elang Keelung mengunjungi kampung halaman teman-teman kita.',kl:'Keelung',nn:'Nuannuan',taste:'Rasa kampung halaman',food:['Pho','Nasi goreng','Sup tom yum','Nasi kepal','Tian chang di jiu (pangsit goreng manis)','Roti nanas isi mentega','Hamburger','Bibimbap'],cn:'Tiongkok Daratan',hk:'Hong Kong & Makau',ny:'New York',now:'sekarang',pass:'Setiap kampung halaman, satu cap',herb:'Tunas baru di taman rempah',tk1:'Selamat datang',tk2:'Selalu ada tempat untuk Anda',join:'Ayo bergabung',visit:'Mampir ke balai',hand:'Bergandengan tangan, sehati',sun:'Cerah! Ayo jalan ke pelabuhan',rain:'Hujan? Kita berbagi payung',stop:'Jeda',play:'Putar'},
+th:{h:'จากบ้านเกิด สู่บ้านในจีหลง',lead:'ตามเหยี่ยวแห่งจีหลงไปเยือนบ้านเกิดของเพื่อน ๆ',kl:'จีหลง',nn:'หน่วนหน่วน',taste:'รสชาติบ้านเกิด',food:['เฝอ','ข้าวผัด','ต้มยำ','ข้าวปั้น','เทียนฉางตี้จิ่ว (เกี๊ยวทอดไส้หวาน)','ขนมปังสับปะรดใส่เนย','แฮมเบอร์เกอร์','บิบิมบับ'],cn:'จีนแผ่นดินใหญ่',hk:'ฮ่องกงและมาเก๊า',ny:'นิวยอร์ก',now:'ตอนนี้',pass:'ทุกบ้านเกิดคือหนึ่งตราประทับ',herb:'ต้นอ่อนในสวนสมุนไพร',tk1:'ยินดีต้อนรับ',tk2:'มีที่นั่งสำหรับคุณเสมอ',join:'เข้าร่วมกับเรา',visit:'แวะมาที่ศูนย์',hand:'จับมือกัน ใจถึงใจ',sun:'ฟ้าใสแล้ว ไปเดินเล่นที่ท่าเรือ',rain:'ฝนตก เรากางร่มด้วยกัน',stop:'หยุดชั่วคราว',play:'เล่น'},
+ja:{h:'ふるさとから、基隆のわが家へ',lead:'基隆のトビと一緒に、仲間のふるさとを訪ねましょう。',kl:'基隆',nn:'暖暖',taste:'ふるさとの味',food:['フォー','ナシゴレン','トムヤムスープ','おにぎり','天長地久（甘い揚げ餃子）','パイナップルパン（バター入り）','ハンバーガー','ビビンバ'],cn:'中国大陸',hk:'香港・マカオ',ny:'ニューヨーク',now:'いま',pass:'ふるさとごとに、スタンプひとつ',herb:'ハーブ園の新芽',tk1:'ご乗車ありがとうございます',tk2:'あなたの席はいつもここに',join:'入会したい',visit:'会館へどうぞ',hand:'手をつなぎ、心をつなぐ',sun:'晴れたら港を歩こう',rain:'雨の日は一緒に傘を',stop:'一時停止',play:'再生'}};
+const C=[{r:'VN',hi:'XIN CHÀO',tz:'Asia/Ho_Chi_Minh',c:'#d8322b'},{r:'ID',hi:'HALO',tz:'Asia/Jakarta',c:'#2fa36b'},{r:'TH',hi:'สวัสดี',tz:'Asia/Bangkok',c:'#1767b0'},{r:'JP',hi:'こんにちは',tz:'Asia/Tokyo',c:'#a0457e'},{r:'CN',k:'cn',hi:'你好',tz:'Asia/Shanghai',c:'#d8322b'},{r:'HK·MO',k:'hk',hi:'早晨',tz:'Asia/Hong_Kong',c:'#2fa36b'},{r:'US',hi:'HELLO',tz:'America/New_York',c:'#1767b0',ny:1},{r:'KR',k:'kr',hi:'안녕하세요',tz:'Asia/Seoul',c:'#a0457e'}];
+const S='stroke="#14233a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const steam=`<g class="j-st" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M56 34q-8-10 0-18M80 30q-8-10 0-18M104 34q-8-10 0-18"/></g>`;
+const bowl=(c,x)=>`${steam}<g ${S}><ellipse cx="80" cy="66" rx="66" ry="20" fill="${c}"/>${x}<path d="M14 66q4 66 46 72h40q42-6 46-72-20 20-66 20T14 66Z" fill="#fff"/><path d="M26 100q50 20 108 0" fill="none" stroke="#1767b0"/></g>`;
+const FOOD=[
+ bowl('#f0c98b','<path d="M36 68q12-14 24 0t24 0 24 0 16-2" fill="none" stroke="#fff" stroke-width="5"/><ellipse cx="58" cy="60" rx="14" ry="6" fill="#b5654a"/><path d="M92 62q8-14 20-6-4 12-20 6Z" fill="#4fb573"/><circle cx="82" cy="72" r="5" fill="#d8322b"/>'),
+ `<g ${S}><ellipse cx="80" cy="112" rx="72" ry="22" fill="#fff"/><path d="M34 108q4-56 46-56t46 56q-46 16-92 0Z" fill="#c9803f"/><path d="M48 56q8-18 28-12 26-8 34 12 2 14-16 12-14 8-26 0-20 2-20-12Z" fill="#fff"/><circle cx="80" cy="54" r="10" fill="#ff9d1f"/><path d="M112 100q14-16 26-4-6 16-26 4Z" fill="#4fb573"/><circle cx="32" cy="106" r="9" fill="#d8322b"/></g><g fill="#ffe9c9"><circle cx="58" cy="88" r="3"/><circle cx="78" cy="98" r="3"/><circle cx="96" cy="86" r="3"/></g>`,
+ bowl('#f0722b','<path d="M44 66q2-18 22-14 14 4 8 16-6-8-14-6-8 2-6 8Z" fill="#ffb199"/><circle cx="104" cy="66" r="9" fill="#d8322b"/><path d="M80 60q6-12 16-6-4 10-16 6Z" fill="#4fb573"/>'),
+ `<g ${S}><path d="M80 26q14 0 22 16l28 52q12 28-16 30H46q-28-2-16-30l28-52q8-16 22-16Z" fill="#fff"/><path d="M56 88h48v36H56Z" fill="#24364f"/><path d="M66 70q4 5 8 0M88 70q4 5 8 0" fill="none"/><path d="M78 78q3 3 6 0" fill="none"/></g><circle cx="60" cy="78" r="5" fill="#ffb3b3"/><circle cx="102" cy="78" r="5" fill="#ffb3b3"/>`,
+ `${steam}<g ${S}><ellipse cx="80" cy="118" rx="74" ry="22" fill="#d8322b"/><ellipse cx="80" cy="114" rx="60" ry="14" fill="#fff"/><g transform="translate(80 72) rotate(-4)"><path d="M-40 14Q-38-26 0-28 38-26 40 14 20 22 0 22-20 22-40 14Z" fill="#eda43c"/><path d="M-32 8Q-28-17 0-19 28-17 32 8" fill="none" stroke="#a8601c" stroke-width="2.5" stroke-dasharray="1 7"/><path d="M-14 4q12-8 26-2" fill="none" stroke="#ffd98a" stroke-width="5"/></g><g transform="translate(48 102) rotate(-8)"><path d="M-40 14Q-38-26 0-28 38-26 40 14 20 22 0 22-20 22-40 14Z" fill="#eda43c"/><path d="M-32 8Q-28-17 0-19 28-17 32 8" fill="none" stroke="#a8601c" stroke-width="2.5" stroke-dasharray="1 7"/><path d="M-14 4q12-8 26-2" fill="none" stroke="#ffd98a" stroke-width="5"/></g><g transform="translate(112 102) rotate(8)"><path d="M-40 14Q-38-26 0-28 38-26 40 14 20 22 0 22-20 22-40 14Z" fill="#eda43c"/><path d="M-32 8Q-28-17 0-19 28-17 32 8" fill="none" stroke="#a8601c" stroke-width="2.5" stroke-dasharray="1 7"/><path d="M-14 4q12-8 26-2" fill="none" stroke="#ffd98a" stroke-width="5"/></g></g>`,
+ `${steam}<g ${S}><ellipse cx="80" cy="124" rx="70" ry="15" fill="#fff"/><path d="M22 72Q22 24 80 24t58 48Z" fill="#f3b548"/><path d="M44 36l26 36M68 26l34 46M96 26l28 42M116 36L90 72M92 25L56 72M64 26L32 66" fill="none" stroke="#b8741f" stroke-width="2.5"/><path d="M22 72Q22 24 80 24t58 48Z" fill="none"/><path d="M28 72h104l10 10-10 10H28L18 82Z" fill="#fff6d8"/><path d="M30 76h92l14 8-8 10H40Z" fill="#ffe066"/><path d="M24 93h112q2 28-26 30H50Q22 121 24 93Z" fill="#e9a55a"/></g>`,
+ `<g ${S}><path d="M22 72q2-46 58-46t58 46Z" fill="#e9a55a"/><path d="M18 74q10 14 21 2 10 12 21 0 10 12 20 0 10 12 21 0 10 12 20 0 11 12 21-2v14H18Z" fill="#4fb573"/><path d="M24 88h112l-20 12-16-10-20 14-18-14Z" fill="#fff0a3"/><rect x="20" y="94" width="120" height="18" rx="9" fill="#7a4a2b"/><path d="M24 114h112q0 24-22 24H46q-22 0-22-24Z" fill="#e9a55a"/></g><g fill="#fff"><ellipse cx="58" cy="46" rx="4" ry="2.5"/><ellipse cx="80" cy="38" rx="4" ry="2.5"/><ellipse cx="102" cy="46" rx="4" ry="2.5"/><ellipse cx="90" cy="54" rx="4" ry="2.5"/><ellipse cx="68" cy="58" rx="4" ry="2.5"/></g>`,
+ `<g ${S}><path d="M10 72q4 62 48 66h44q44-4 48-66Z" fill="#3a4152"/><ellipse cx="80" cy="70" rx="70" ry="30" fill="#fff"/><path d="M80 70L22 54Q44 38 80 40Z" fill="#4fb573"/><path d="M80 70V40q38-2 58 14Z" fill="#ff8a3d"/><path d="M80 70l58-16q22 18-10 34Z" fill="#fff0a3"/><path d="M80 70l48 18q-22 14-48 12Z" fill="#b5654a"/><path d="M80 70v30q-28 2-48-12Z" fill="#d8322b"/><ellipse cx="80" cy="68" rx="24" ry="13" fill="#fff"/><ellipse cx="80" cy="67" rx="10" ry="6" fill="#ffc83d"/></g>`];
+let g='';for(let y=-40;y<320;y+=40)for(let x=-180;x<600;x+=38)g+=`<path d="M${x+(y/40%2)*19} ${y}l-3 13"/>`;$('jnRain').innerHTML=g;
+$('jnPp').innerHTML=`<rect x="2" y="2" width="196" height="92" rx="8" fill="#fffaf0" stroke="#14233a" stroke-width="3"/><path d="M100 2v92" stroke="#c9d3e0" stroke-width="2"/>`+C.map((c,i)=>`<g transform="translate(${27+(i%4)*48+(i%4>1?2:0)} ${i>3?70:26}) rotate(${[-10,7,-6,10][(i+(i>3))%4]})"><g class="sp" fill="none" stroke="${c.c}" stroke-width="2.5"><circle r="19"/><circle r="15.5" stroke-width="1.2"/><text y="${c.r.length>2?3:5}" text-anchor="middle" font-size="${c.r.length>2?8:14}" font-weight="700" fill="${c.c}" stroke="none">${c.r}</text></g></g>`).join('');
+const cl=[['#d8322b','#14233a'],['#ffc83d','#6b3f22'],['#2fa36b','#d8322b'],['#1767b0','#14233a'],['#ff8a3d','#6b3f22']];
+$('jnHd').innerHTML=`<g ${S}>`+cl.map(([a,b],i)=>{const x=46+i*72;return `<g class="j-pn" style="animation-delay:${-i*.32}s">${i<4?`<path d="M${x+14} 62q22 24 44 0" fill="none" stroke-width="5"/>`:''}<path d="M${x-18} 96q0-42 18-42t18 42Z" fill="${a}"/><circle cx="${x}" cy="34" r="18" fill="#f3c9a0"/><path d="M${x-18} 32q0-22 18-22t18 22q-18-12-36 0Z" fill="${b}"/><path d="M${x-5} 41q5 5 10 0" fill="none"/></g>`}).join('')+'</g>';
+$('jnFl').innerHTML='<i></i>'.repeat(8);
+const tiles=[...$('jnFl').children],cards=[...box.querySelectorAll('[data-k]')],stamps=[...box.querySelectorAll('.sp')];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const L=()=>J[sel.value]||J.zh;
+const name=i=>{if(C[i].k&&L()[C[i].k])return L()[C[i].k];try{return new Intl.DisplayNames([sel.value==='zh'?'zh-Hant-TW':sel.value],{type:'region'}).of(C[i].r)}catch(e){return C[i].r}};
+const split=s=>window.Intl&&Intl.Segmenter?[...new Intl.Segmenter('th',{granularity:'grapheme'}).segment(s)].map(x=>x.segment):[...s];
+let cur=0,shown={},ft=null,wet=false,hrs=0;
+function flap(s,quick){clearInterval(ft);const a=split(s),off=Math.floor((8-a.length)/2),want=tiles.map((_,i)=>a[i-off]||'');$('jnFl').setAttribute('aria-label',s);
+  if(quick||still){tiles.forEach((t,i)=>t.textContent=want[i]);return}
+  let n=0;ft=setInterval(()=>{n++;tiles.forEach((t,i)=>{t.textContent=n>i+5?want[i]:n>i?'ABCDEHKLMNOXY'[Math.random()*13|0]:t.textContent});if(n>14)clearInterval(ft)},65)}
+function clock(i){const p=new Intl.DateTimeFormat('en-GB',{timeZone:C[i].tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()),[h,m]=p.split(':').map(Number);
+  $('jnHh').style.transform=`rotate(${(h%12)*30+m/2}deg)`;$('jnMh').style.transform=`rotate(${m*6}deg)`;$('jnTm').innerHTML=`${name(i)}${C[i].ny?'・'+L().ny:''} ${L().now}<b>${p}</b>`}
+// 每張卡片換成第 i 個家鄉的內容
+const SET={
+ bd(i,q){flap(C[i].hi,q);$('jnRt').textContent=`${name(i)} → ${L().kl}`},
+ sc(i){wet=i%2===1;box.querySelector('.j-sc').classList.toggle('wet',wet);$('jnSky').textContent=wet?L().rain:L().sun},
+ fd(i){$('jnFd').innerHTML=FOOD[i];$('jnFn').textContent=L().food[i]},
+ ck(i){clock(i)},
+ pp(i){stamps.forEach((s,k)=>s.classList.toggle('on',k<=i))},
+ tk(i,q){$('jnFr').textContent=name(i);const t=box.querySelector('.j-tk');t.classList.remove('torn');if(!q)setTimeout(()=>t.classList.add('torn'),450)},
+ hb(){},go(){},vs(){},hd(){}};
+function put(el,i,q){const k=el.dataset.k;shown[k]=i;SET[k](i,q);if(!q&&!still){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}}
+// 老鷹的飛行路線：依照卡片排列大小自動計算
+const P=$('jnP'),K=$('jnK');let len=0,at=[];
+function route(){const w=box.clientWidth,h=box.clientHeight,m=w<620;
+  const d=m?`M${-60} ${h*.02} C${w*.4} ${-h*.02} ${w*1.02} ${h*.06} ${w*.8} ${h*.2} S${w*.02} ${h*.3} ${w*.2} ${h*.45} S${w*1.02} ${h*.52} ${w*.78} ${h*.7} S${w*.05} ${h*.8} ${w*.3} ${h*.92} S${w*.9} ${h*.98} ${w+70} ${h*.9}`
+   :`M-90 ${h*.3} C${w*.08} ${-h*.08} ${w*.5} ${-h*.02} ${w*.74} ${h*.12} S${w*1.02} ${h*.62} ${w*.86} ${h*.84} S${w*.34} ${h*1.04} ${w*.14} ${h*.8} S${w*.1} ${h*.3} ${w*.38} ${h*.36} S${w*.72} ${h*.72} ${w+100} ${h*.4}`;
+  [P,$('jnP0'),$('jnMp')].forEach(p=>p.setAttribute('d',d));len=P.getTotalLength();
+  const o=box.getBoundingClientRect(),pts=[];for(let i=0;i<=120;i++)pts.push(P.getPointAtLength(len*i/120));
+  at=cards.map(c=>{const r=c.getBoundingClientRect(),x=r.left-o.left+r.width/2,y=r.top-o.top+r.height/2;let b=0,bd=1e9;pts.forEach((p,i)=>{const q=Math.hypot(p.x-x,p.y-y);if(q<bd){bd=q;b=i}});return b/120});
+  $('jnKs').setAttribute('transform',`scale(${m?.62:.85})`)}
+const FLY=()=>box.clientWidth<620?7000:6000,REST=2200;let t=0,last=0,on=!still,vis=false,raf=0,done=new Set();
+function place(u){const q=Math.min(u,1),p=P.getPointAtLength(len*q),n=P.getPointAtLength(Math.min(len,len*q+2)),b=P.getPointAtLength(Math.max(0,len*q-2));
+  K.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${Math.atan2(n.y-b.y,n.x-b.x)*57.3})`);K.setAttribute('opacity',u>0&&u<1?1:0);
+  $('jnW').setAttribute('transform',`scale(1 ${.9+.1*Math.sin(t/110)})`);
+  const tail=30,e=u*100,a=Math.max(0,e-tail),z=Math.min(100,e);$('jnMp').setAttribute('stroke-dasharray',`0 ${a} ${Math.max(0,z-a)} 300`)}
+function tick(now){raf=0;if(!on||!vis)return;const dt=Math.min(50,now-(last||now));last=now;t+=dt;const f=FLY(),u=t/f;
+  place(Math.min(u,1.4));cards.forEach((c,i)=>{if(u>=at[i]&&!done.has(i)){done.add(i);put(c,cur)}});
+  if(t>f+REST){cur=(cur+1)%C.length;t=0;done.clear();chips()}
+  raf=requestAnimationFrame(tick)}
+function go(){box.classList.toggle('stop',!on);if(on&&vis&&!raf){last=0;raf=requestAnimationFrame(tick)}}
+function chips(){const l=L();$('jnCtl').innerHTML=`<button type="button" data-p>${on?'❚❚':'▶'} ${on?l.stop:l.play}</button>`+C.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${name(i)}</button>`).join('');const w=$('jnCtl'),a=w.querySelector('[aria-pressed=true]');if(cur||w.scrollLeft)w.scrollLeft=cur?a.offsetLeft-w.offsetLeft-(w.clientWidth-a.offsetWidth)/2:0}
+$('jnCtl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.i;
+  if(k===undefined)on=!on;else{cur=+k;t=0;done.clear();if(!on)cards.forEach(c=>put(c,cur,true))}
+  chips();go();const f=$('jnCtl').querySelector(k===undefined?'[data-p]':`[data-i="${k}"]`);if(f)f.focus({preventScroll:true})});
+function words(){const l=L();box.closest('section').querySelectorAll('[data-j]').forEach(e=>e.textContent=l[e.dataset.j]);cards.forEach(c=>put(c,shown[c.dataset.k]||0,true));chips();route()}
+sel.addEventListener('change',words);
+hrs=setInterval(()=>clock(shown.ck||0),20000);
+new ResizeObserver(route).observe(box);
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()},{threshold:.08}).observe(box);
+words();place(0);go();
 }
 </script>
 </body>
